@@ -1,0 +1,400 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { FLAGSHIP_PROJECTS, NPM_PRIMITIVES, PROFILE_DATA } from '../data/projects';
+import { generateChladniSvgPath } from '../scripts/chladni-math';
+
+const projectGlyphs = FLAGSHIP_PROJECTS.map((project) => ({
+  id: project.id,
+  m: project.mode[0],
+  n: project.mode[1],
+  smallPath: generateChladniSvgPath(project.mode[0], project.mode[1], 100, 10, 34),
+  largePath: generateChladniSvgPath(project.mode[0], project.mode[1], 400, 20, 64),
+}));
+
+const glyphById = new Map(projectGlyphs.map((g) => [g.id, g]));
+const initialProject = FLAGSHIP_PROJECTS[0];
+const initialGlyph = glyphById.get(initialProject.id)!;
+const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
+  id: p.id,
+  name: p.name,
+  m: p.mode[0],
+  n: p.mode[1],
+  modeLabel: p.modeLabel,
+  largePath: glyphById.get(p.id)!.largePath,
+}));
+---
+
+<BaseLayout>
+  <main id="top">
+    <section class="plate-stage" aria-label="Interactive Chladni Acoustic Plate and Project Index">
+      <div class="plate-shell">
+        <div class="plate-identity">
+          <h1 class="site-title">Leon <br />Zjakić</h1>
+          <p class="site-lead">
+            Informatics undergraduate at FOI. Conceiving, specifying, and directing work in
+            <strong>trustworthy AI</strong>, <strong>security</strong>, and
+            <strong>software systems</strong>—built transparently with AI assistance.
+          </p>
+        </div>
+
+        <div class="plate-controls">
+          <button type="button" class="plate-btn" id="bow-plate-btn">
+            <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 8h2l1.8-4.2L8 12l2.2-6L12 8h2" />
+            </svg>
+            Excite plate
+          </button>
+          <button type="button" class="plate-btn" id="pause-plate-btn" aria-pressed="false">
+            <svg class="icon icon-pause" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M5.5 3.5v9M10.5 3.5v9" />
+            </svg>
+            <span id="pause-plate-label">Pause sand</span>
+          </button>
+        </div>
+
+        <div class="plate-contact-block">
+          <p class="plate-hint">Select a mode or drag across the plate</p>
+
+          <nav class="plate-contact" aria-label="Direct contact">
+            <a href={`mailto:${PROFILE_DATA.email}`}>
+              {PROFILE_DATA.email}
+              <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+              </svg>
+            </a>
+            <a href={PROFILE_DATA.github} target="_blank" rel="noopener noreferrer">
+              github.com/Crynspier
+              <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+              </svg>
+            </a>
+          </nav>
+        </div>
+
+        <div class="plate-stage-center">
+          <div
+            class="plate-arena"
+            id="chladni-arena"
+            data-modes={JSON.stringify(clientModes)}
+          >
+            <svg
+              class="chladni-fallback"
+              id="chladni-fallback-svg"
+              viewBox="0 0 400 400"
+              aria-hidden="true"
+            >
+              <path id="chladni-fallback-path" d={initialGlyph.largePath} />
+            </svg>
+          </div>
+
+          <div class="plate-readout" aria-live="polite">
+            <span>mode <strong id="readout-mode">{initialProject.modeLabel}</strong></span>
+            <span id="readout-name">{initialProject.name}</span>
+          </div>
+        </div>
+
+        <nav class="mode-scale" aria-label="Resonant project modes">
+          {FLAGSHIP_PROJECTS.map((project, index) => (
+            <div class="mode-row" data-mode-row={index} data-active={index === 0 ? 'true' : 'false'}>
+              <button
+                type="button"
+                class="mode-item"
+                data-mode-index={index}
+                data-target-id={project.id}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+              >
+                <span class="mode-top">
+                  <span class="mode-code">mode {project.modeLabel}</span>
+                  <span class="mode-stack">{project.stackLabel}</span>
+                </span>
+                <span class="mode-name">{project.name}</span>
+                <span class="mode-claim">{project.shortClaim}</span>
+              </button>
+              <a class="mode-jump" href={`#${project.id}`}>
+                Inspect entry
+                <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 3.5v9M4.5 9 8 12.5 11.5 9" />
+                </svg>
+              </a>
+            </div>
+          ))}
+        </nav>
+
+        <div class="plate-scroll-cue">
+          <a class="scroll-link" href="#systems">
+            <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3v10M4.5 9.5 8 13l3.5-3.5" />
+            </svg>
+            Full technical ledger
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="dossier">
+      <section class="section-block" id="systems" aria-labelledby="systems-heading">
+        <div class="section-head">
+          <h2 id="systems-heading">Selected Systems</h2>
+          <p class="section-note">
+            Every entry links to public code, a verified package registry, or a live browser application.
+          </p>
+        </div>
+
+        <div class="systems-ledger">
+          {FLAGSHIP_PROJECTS.map((project, index) => {
+            const glyph = glyphById.get(project.id)!;
+            return (
+              <article class="system-row" id={project.id}>
+                <div class="system-glyph-col">
+                  <button
+                    type="button"
+                    class="glyph-box"
+                    data-tune-index={index}
+                    aria-label={`Tune Chladni plate to ${project.name} (mode ${project.modeLabel})`}
+                  >
+                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                      <path d={glyph.smallPath} />
+                    </svg>
+                  </button>
+                  <span class="glyph-mode">mode {project.modeLabel}</span>
+                </div>
+
+                <div class="system-title-col">
+                  <h3>{project.name}</h3>
+                  <p class="system-stack">{project.stackLabel}</p>
+                  <p class="system-status">{project.statusTag}</p>
+                  <button type="button" class="tune-inline" data-tune-index={index}>
+                    <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M8 12.5v-9M4.5 7 8 3.5 11.5 7" />
+                    </svg>
+                    Tune on plate
+                  </button>
+                </div>
+
+                <div class="system-body-col">
+                  <p class="system-summary">{project.summary}</p>
+                  <p class="system-problem">{project.problem}</p>
+
+                  <ul class="system-points">
+                    {project.details.map((point) => (
+                      <li>{point}</li>
+                    ))}
+                  </ul>
+
+                  <div class="system-links">
+                    {project.links.map((link) => (
+                      <a
+                        class={`ext-link${link.kind === 'live' || link.kind === 'registry' ? ' primary' : ''}`}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {link.label}
+                        <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+                        </svg>
+                      </a>
+                    ))}
+                  </div>
+
+                  {project.id === 'digestory' && (
+                    <div class="npm-series" aria-label="Published modern Node.js primitives on npm">
+                      {NPM_PRIMITIVES.map((pkg) => (
+                        <div class="npm-row">
+                          <div class="npm-pkg">
+                            <span class="npm-name">{pkg.name}</span>
+                            <span class="npm-ver">v{pkg.version}</span>
+                          </div>
+                          <p class="npm-desc">{pkg.summary}</p>
+                          <div class="npm-actions">
+                            <a href={pkg.npm} target="_blank" rel="noopener noreferrer">npm</a>
+                            <a href={pkg.repo} target="_blank" rel="noopener noreferrer">GitHub</a>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section class="section-block" id="background" aria-labelledby="background-heading">
+        <div class="section-head">
+          <h2 id="background-heading">How I Work &amp; Background</h2>
+          <p class="section-note">
+            An honest account of my method, study path, research focus, and current technical fluency.
+          </p>
+        </div>
+
+        <div class="split-ledger">
+          <div class="ledger-panel">
+            <h3>Method</h3>
+            <p class="prose">{PROFILE_DATA.methodSummary}</p>
+
+            <h3>Research Interests</h3>
+            <ul class="interest-list">
+              {PROFILE_DATA.researchInterests.map((interest) => (
+                <li>{interest}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="ledger-panel">
+            <h3>Education</h3>
+            <div class="edu-list">
+              {PROFILE_DATA.education.map((edu) => (
+                <div class="edu-item">
+                  <p class="edu-program">{edu.program}</p>
+                  <p class="edu-inst">{edu.institution}</p>
+                  <p class="edu-period">{edu.period}</p>
+                  <p class="edu-note">{edu.note}</p>
+                </div>
+              ))}
+            </div>
+
+            <h3>Technical Skills (Self-Assessed)</h3>
+            <dl class="skill-dl">
+              <dt>Intermediate</dt>
+              <dd>{PROFILE_DATA.skills.intermediate.join(', ')}</dd>
+              <dt>Working / Beginner</dt>
+              <dd>{PROFILE_DATA.skills.beginner.join(', ')}</dd>
+              <dt>Tools &amp; Workflow</dt>
+              <dd>{PROFILE_DATA.skills.tools.join(', ')}</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-left">
+      <p class="footer-name">{PROFILE_DATA.name}</p>
+      <p class="footer-note">Static Astro + Three.js Chladni plate · open to internships &amp; systems work</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer links">
+      <a href={`mailto:${PROFILE_DATA.email}`}>{PROFILE_DATA.email}</a>
+      <a href={PROFILE_DATA.github} target="_blank" rel="noopener noreferrer">GitHub (@{PROFILE_DATA.handle})</a>
+      <a href="https://crynspier.github.io/cadenzal/" target="_blank" rel="noopener noreferrer">Cadenzal Live</a>
+      <a href="#top">Back to plate</a>
+    </nav>
+  </footer>
+</BaseLayout>
+
+<script>
+  import { mountChladniPlate, type ChladniController } from '../scripts/chladni-plate';
+
+  interface ClientMode {
+    id: string;
+    name: string;
+    m: number;
+    n: number;
+    modeLabel: string;
+    largePath: string;
+  }
+
+  const arena = document.getElementById('chladni-arena');
+  const fallbackPath = document.getElementById('chladni-fallback-path');
+  const readoutMode = document.getElementById('readout-mode');
+  const readoutName = document.getElementById('readout-name');
+  const bowBtn = document.getElementById('bow-plate-btn');
+  const pauseBtn = document.getElementById('pause-plate-btn');
+  const pauseLabel = document.getElementById('pause-plate-label');
+  const modeRows = Array.from(document.querySelectorAll<HTMLElement>('[data-mode-row]'));
+  const modeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-mode-index]'));
+  const tuneButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tune-index]'));
+
+  if (arena) {
+    const raw = arena.dataset.modes ?? '[]';
+    const modes: ClientMode[] = JSON.parse(raw);
+
+    const controller: ChladniController | null = mountChladniPlate(
+      arena,
+      modes.map((item) => ({ id: item.id, m: item.m, n: item.n })),
+      0
+    );
+
+    if (!controller && pauseBtn && bowBtn) {
+      pauseBtn.hidden = true;
+      bowBtn.hidden = true;
+    }
+
+    let activeIndex = 0;
+
+    const selectMode = (index: number, excite = true) => {
+      const mode = modes[index];
+      if (!mode) return;
+      activeIndex = index;
+
+      modeRows.forEach((row, i) => {
+        row.setAttribute('data-active', i === index ? 'true' : 'false');
+      });
+      modeButtons.forEach((btn, i) => {
+        btn.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+      });
+
+      if (readoutMode) readoutMode.textContent = mode.modeLabel;
+      if (readoutName) readoutName.textContent = mode.name;
+      if (fallbackPath) fallbackPath.setAttribute('d', mode.largePath);
+
+      controller?.setMode(index, excite);
+    };
+
+    modeButtons.forEach((btn) => {
+      const index = Number(btn.dataset.modeIndex);
+
+      btn.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse' && index !== activeIndex) {
+          selectMode(index, true);
+        }
+      });
+
+      btn.addEventListener('focus', () => {
+        if (index !== activeIndex) {
+          selectMode(index, true);
+        }
+      });
+
+      btn.addEventListener('click', () => {
+        if (index !== activeIndex) {
+          selectMode(index, true);
+        } else {
+          controller?.bowPulse();
+        }
+      });
+    });
+
+    tuneButtons.forEach((btn) => {
+      const index = Number(btn.dataset.tuneIndex);
+      btn.addEventListener('click', () => {
+        selectMode(index, true);
+        document.getElementById('top')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    bowBtn?.addEventListener('click', () => {
+      controller?.bowPulse();
+      if (pauseBtn && pauseLabel) {
+        pauseBtn.setAttribute('aria-pressed', 'false');
+        pauseLabel.textContent = 'Pause sand';
+      }
+    });
+
+    pauseBtn?.addEventListener('click', () => {
+      if (!controller) return;
+      const next = !controller.isPaused();
+      controller.setPaused(next);
+      pauseBtn.setAttribute('aria-pressed', String(next));
+      if (pauseLabel) {
+        pauseLabel.textContent = next ? 'Resume sand' : 'Pause sand';
+      }
+    });
+
+    window.addEventListener('beforeunload', () => {
+      controller?.dispose();
+    });
+  }
+</script>

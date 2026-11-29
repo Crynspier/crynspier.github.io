@@ -1,0 +1,26 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Local planning, handoff & agent tooling (kept locally, excluded from public repo)
+CLAUDE.md
+CONTEXT_PACK.md
+HANDOFF_PROMPT.md
+SETUP_GUIDE.md
+profile-readme/
+.claude/
+skills-lock.json
+
+# Impeccable runtime/local-only directories (keep PRODUCT.md, DESIGN.md, .impeccable/config.json, .impeccable/surfaces/, .impeccable/design.json)
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/build/
+.impeccable/config.local.json

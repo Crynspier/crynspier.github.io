@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T21:12:00Z",
+  "title": "Design System: Leon Zjakić (Crynspier) — Obsidian Chladni Plate",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Tungsten Amber",
+        "canonical": "#e59348",
+        "tonalRamp": [
+          "oklch(22% 0.045 62)",
+          "oklch(34% 0.082 62)",
+          "oklch(46% 0.115 62)",
+          "oklch(58% 0.132 62)",
+          "oklch(72% 0.135 62)",
+          "oklch(81% 0.112 62)",
+          "oklch(89% 0.068 62)",
+          "oklch(95% 0.028 62)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Lit Tungsten",
+        "canonical": "#f0a45d",
+        "tonalRamp": [
+          "oklch(24% 0.045 63)",
+          "oklch(36% 0.085 63)",
+          "oklch(48% 0.118 63)",
+          "oklch(62% 0.134 63)",
+          "oklch(77% 0.131 63)",
+          "oklch(84% 0.104 63)",
+          "oklch(91% 0.062 63)",
+          "oklch(96% 0.025 63)"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Tungsten Glow Wash",
+        "canonical": "rgba(229, 147, 72, 0.14)",
+        "tonalRamp": [
+          "oklch(18% 0.022 62)",
+          "oklch(28% 0.042 62)",
+          "oklch(40% 0.062 62)",
+          "oklch(54% 0.075 62)",
+          "oklch(68% 0.078 62)",
+          "oklch(79% 0.062 62)",
+          "oklch(89% 0.038 62)",
+          "oklch(95% 0.018 62)"
+        ]
+      },
+      "bench": {
+        "role": "neutral",
+        "displayName": "Deep Obsidian Bench",
+        "canonical": "#07080b",
+        "tonalRamp": [
+          "oklch(13% 0.008 264)",
+          "oklch(22% 0.012 264)",
+          "oklch(34% 0.015 264)",
+          "oklch(48% 0.016 264)",
+          "oklch(62% 0.015 264)",
+          "oklch(75% 0.012 264)",
+          "oklch(87% 0.008 264)",
+          "oklch(95% 0.004 264)"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Anodized Obsidian Plate",
+        "canonical": "#0d1017",
+        "tonalRamp": [
+          "oklch(17% 0.014 264)",
+          "oklch(25% 0.018 264)",
+          "oklch(37% 0.020 264)",
+          "oklch(50% 0.020 264)",
+          "oklch(64% 0.018 264)",
+          "oklch(76% 0.014 264)",
+          "oklch(88% 0.009 264)",
+          "oklch(95% 0.004 264)"
+        ]
+      },
+      "plate-raised": {
+        "role": "neutral",
+        "displayName": "Machined Slate Step",
+        "canonical": "#131722",
+        "tonalRamp": [
+          "oklch(20% 0.018 264)",
+          "oklch(28% 0.022 264)",
+          "oklch(40% 0.024 264)",
+          "oklch(53% 0.022 264)",
+          "oklch(66% 0.020 264)",
+          "oklch(78% 0.015 264)",
+          "oklch(89% 0.009 264)",
+          "oklch(95% 0.004 264)"
+        ]
+      },
+      "plate-active": {
+        "role": "neutral",
+        "displayName": "Active Slate Step",
+        "canonical": "#171c29",
+        "tonalRamp": [
+          "oklch(23% 0.021 264)",
+          "oklch(31% 0.025 264)",
+          "oklch(43% 0.026 264)",
+          "oklch(56% 0.024 264)",
+          "oklch(68% 0.021 264)",
+          "oklch(79% 0.016 264)",
+          "oklch(89% 0.010 264)",
+          "oklch(95% 0.005 264)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Silver Quartz Ink",
+        "canonical": "#eef1f7",
+        "tonalRamp": [
+          "oklch(16% 0.008 262)",
+          "oklch(28% 0.012 262)",
+          "oklch(42% 0.015 262)",
+          "oklch(56% 0.016 262)",
+          "oklch(70% 0.015 262)",
+          "oklch(82% 0.012 262)",
+          "oklch(91% 0.009 262)",
+          "oklch(96% 0.006 262)"
+        ]
+      },
+      "ink-mode": {
+        "role": "neutral",
+        "displayName": "Anodized Mode Ink",
+        "canonical": "#cfd6e4",
+        "tonalRamp": [
+          "oklch(16% 0.011 262)",
+          "oklch(28% 0.016 262)",
+          "oklch(42% 0.021 262)",
+          "oklch(56% 0.024 262)",
+          "oklch(70% 0.023 262)",
+          "oklch(82% 0.019 262)",
+          "oklch(87% 0.017 262)",
+          "oklch(96% 0.006 262)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Steel Slate Ink",
+        "canonical": "#a1abc0",
+        "tonalRamp": [
+          "oklch(16% 0.014 262)",
+          "oklch(28% 0.022 262)",
+          "oklch(42% 0.028 262)",
+          "oklch(56% 0.032 262)",
+          "oklch(70% 0.031 262)",
+          "oklch(80% 0.025 262)",
+          "oklch(89% 0.015 262)",
+          "oklch(95% 0.007 262)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Engraved Ash Ink",
+        "canonical": "#8792a7",
+        "tonalRamp": [
+          "oklch(16% 0.014 262)",
+          "oklch(27% 0.022 262)",
+          "oklch(40% 0.028 262)",
+          "oklch(53% 0.030 262)",
+          "oklch(66% 0.029 262)",
+          "oklch(78% 0.022 262)",
+          "oklch(88% 0.014 262)",
+          "oklch(95% 0.006 262)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Plate Rule",
+        "canonical": "#212735",
+        "tonalRamp": [
+          "oklch(17% 0.015 264)",
+          "oklch(27% 0.024 264)",
+          "oklch(39% 0.028 264)",
+          "oklch(52% 0.028 264)",
+          "oklch(65% 0.024 264)",
+          "oklch(77% 0.018 264)",
+          "oklch(88% 0.011 264)",
+          "oklch(95% 0.005 264)"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Structural Steel Rule",
+        "canonical": "#313a4e",
+        "tonalRamp": [
+          "oklch(18% 0.018 264)",
+          "oklch(28% 0.028 264)",
+          "oklch(35% 0.034 264)",
+          "oklch(49% 0.035 264)",
+          "oklch(63% 0.030 264)",
+          "oklch(76% 0.022 264)",
+          "oklch(87% 0.013 264)",
+          "oklch(95% 0.006 264)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Site owner name anchored top-left inside the Chladni plate shell (2.25rem on mobile)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Major dossier section headings paired inline with a supporting note."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project names in the systems ledger, mode rail items (1.5rem desktop / 1.35rem mobile), panel subheadings (1.35rem), and education entries (1.12rem)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Plain-spoken technical summaries, problem statements, bullet points, and method prose capped at 62ch–68ch."
+      },
+      "label": {
+        "displayName": "Label / Telemetry",
+        "purpose": "Monospace eigenmode coordinates, stack labels, semantic versions, interactive pill controls, and live plate readout at native 400 weight with tabular numerals."
+      }
+    },
+    "shadows": [
+      {
+        "name": "plate-inset",
+        "value": "inset 0 1px 0 rgba(232, 235, 242, 0.08), inset 0 0 96px rgba(0, 0, 0, 0.64)",
+        "purpose": "Milled anodized top bevel highlight and recessed inner well exclusively on .plate-shell; zero exterior drop shadows anywhere."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Primary exponential settle curve shared across all interactive border, color, opacity, and padding transitions."
+      },
+      {
+        "name": "duration-fast",
+        "value": "180ms",
+        "purpose": "Links, plate buttons, glyph borders, mode text/code color, and hover border transitions."
+      },
+      {
+        "name": "duration-shift",
+        "value": "220ms",
+        "purpose": "Mode-row 6px left-padding indent and :target ledger row background highlight."
+      },
+      {
+        "name": "duration-handoff",
+        "value": "280ms",
+        "purpose": "Static marching-squares SVG fallback fade-out when WebGL initializes (data-webgl=\"active\")."
+      },
+      {
+        "name": "chladni-mode-lerp",
+        "value": "0.14 * scale (60fps normalized)",
+        "purpose": "Smooth continuous interpolation of current symmetric [0, 1] eigenmodes (m, n) toward the selected target mode."
+      },
+      {
+        "name": "chladni-damping",
+        "value": "0.80^scale",
+        "purpose": "Viscous velocity damping that settles excited quartz sand onto Z(u, v) = 0 nodal lines, paired with crossing/saddle dispersion whenever gradMag < 0.34."
+      },
+      {
+        "name": "chladni-excite-decay",
+        "value": "0.955^scale",
+        "purpose": "Transient excitation envelope decay after mode switch (0.94), bow pulse (1.0), or pointer press (0.48)."
+      },
+      {
+        "name": "chladni-ambient-shimmer",
+        "value": "sin(uTime * 2.1 + aSeed * 37.0 + x * 4.5 + y * 4.5)",
+        "purpose": "Warm tungsten-amber shimmer on the tail 14% BufferGeometry grains (i >= warmStart, z = 0.02) drawn visibly above settled white quartz grains under NormalBlending."
+      },
+      {
+        "name": "reduced-motion-override",
+        "value": "0.01ms !important",
+        "purpose": "Collapses transitions/animations and sets scroll-behavior: auto under prefers-reduced-motion: reduce; WebGL yields to static exact-math SVG."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-webgl",
+        "value": "768px"
+      },
+      {
+        "name": "mobile",
+        "value": "820px"
+      },
+      {
+        "name": "tablet",
+        "value": "1100px"
+      },
+      {
+        "name": "dossier-max",
+        "value": "1240px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Pill",
+      "kind": "button",
+      "refersTo": "link-pill-primary",
+      "description": "Filled Tungsten Amber capsule at native 400 mono weight reserved for live demos and published package registries.",
+      "html": "<a class=\"ds-ext-link ds-ext-link-primary\" href=\"#\">Launch Web App <svg class=\"ds-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 11.5 11.5 4.5M6 4.5h5.5V10\" /></svg></a>",
+      "css": ".ds-ext-link { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: var(--radius-control, 999px); border: 1px solid var(--rule-strong, #313a4e); background: var(--plate, #0d1017); font-family: var(--font-mono, \"Fragment Mono\", ui-monospace, monospace); font-size: 0.8rem; font-weight: 400; text-decoration: none; color: var(--ink, #eef1f7); transition: border-color 180ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), color 180ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), background-color 180ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-ext-link-primary { background: var(--accent, #e59348); border-color: var(--accent, #e59348); color: var(--bench, #07080b); } .ds-ext-link-primary:hover { background: var(--accent-hover, #f0a45d); border-color: var(--accent-hover, #f0a45d); color: var(--bench, #07080b); } .ds-ext-link:focus-visible { outline: 2px solid var(--accent, #e59348); outline-offset: 3px; } .ds-icon { width: 15px; height: 15px; flex-shrink: 0; display: inline-block; }"
+    },
+    {
+      "name": "Secondary Action Pill",
+      "kind": "button",
+      "refersTo": "link-pill-secondary",
+      "description": "Dark anodized pill bordered by a structural steel rule for GitHub repository links.",
+      "html": "<a class=\"ds-ext-link-sec\" href=\"#\">GitHub <svg class=\"ds-icon-sec\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 11.5 11.5 4.5M6 4.5h5.5V10\" /></svg></a>",
+      "css": ".ds-ext-link-sec { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: var(--radius-control, 999px); border: 1px solid var(--rule-strong, #313a4e); background: var(--plate, #0d1017); font-family: var(--font-mono, \"Fragment Mono\", ui-monospace, monospace); font-size: 0.8rem; font-weight: 400; text-decoration: none; color: var(--ink, #eef1f7); transition: border-color 180ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), color 180ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-ext-link-sec:hover { border-color: var(--accent, #e59348); color: var(--accent, #e59348); } .ds-ext-link-sec:focus-visible { outline: 2px solid var(--accent, #e59348); outline-offset: 3px; } .ds-icon-sec { width: 15px; height: 15px; flex-shrink: 0; display: inline-block; }"
+    },
+    {
+      "name": "Plate Control Pill",
+      "kind": "button",
+      "refersTo": "button-plate",
+      "description": "Translucent instrument toggle for exciting or pausing the WebGL Chladni plate (centered beneath the plate on mobile).",
+      "html": "<div class=\"ds-plate-controls\"><button type=\"button\" class=\"ds-plate-btn\"><svg class=\"ds-ctrl-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M2 8h2l1.8-4.2L8 12l2.2-6L12 8h2\" /></svg>Excite plate</button><button type=\"button\" class=\"ds-plate-btn\" aria-pressed=\"true\"><svg class=\"ds-ctrl-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M5.5 3.5v9M10.5 3.5v9\" /></svg>Resume sand</button></div>",
+      "css": ".ds-plate-controls { display: flex; flex-wrap: wrap; gap: 8px; } .ds-plate-btn { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: var(--radius-control, 999px); border: 1px solid var(--rule-strong, #313a4e); background: rgba(13, 16, 23, 0.72); font-family: var(--font-mono, \"Fragment Mono\", ui-monospace, monospace); font-size: 0.76rem; letter-spacing: 0.03em; color: var(--ink, #eef1f7); cursor: pointer; transition: border-color 180ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), color 180ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), background-color 180ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-plate-btn:hover { border-color: var(--accent, #e59348); color: var(--accent, #e59348); } .ds-plate-btn[aria-pressed=\"true\"] { border-color: var(--accent, #e59348); background: var(--accent-soft, rgba(229, 147, 72, 0.14)); color: var(--accent, #e59348); } .ds-plate-btn:focus-visible { outline: 2px solid var(--accent, #e59348); outline-offset: 3px; } .ds-ctrl-icon { width: 15px; height: 15px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Inline Tune Control",
+      "kind": "button",
+      "refersTo": "button-tune-inline",
+      "description": "Compact ghost pill inside each system row that tunes the plate to that project and scrolls back to the top.",
+      "html": "<button type=\"button\" class=\"ds-tune-inline\"><svg class=\"ds-tune-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 12.5v-9M4.5 7 8 3.5 11.5 7\" /></svg>Tune on plate</button>",
+      "css": ".ds-tune-inline { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: var(--radius-control, 999px); border: 1px solid var(--rule-strong, #313a4e); background: transparent; font-family: var(--font-mono, \"Fragment Mono\", ui-monospace, monospace); font-size: 0.74rem; color: var(--ink-secondary, #a1abc0); cursor: pointer; transition: border-color 180ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), color 180ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-tune-inline:hover { border-color: var(--accent, #e59348); color: var(--accent, #e59348); } .ds-tune-inline:focus-visible { outline: 2px solid var(--accent, #e59348); outline-offset: 3px; } .ds-tune-icon { width: 15px; height: 15px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Mode Telemetry Readout",
+      "kind": "chip",
+      "refersTo": "readout-pill",
+      "description": "Live tabular-numeral readout capsule reporting the active eigenmode coordinate and system name beneath the plate.",
+      "html": "<div class=\"ds-plate-readout\"><span>mode <strong>2 · 5</strong></span><span>localegate</span></div>",
+      "css": ".ds-plate-readout { display: inline-flex; align-items: center; gap: 14px; padding: 6px 14px; font-family: var(--font-mono, \"Fragment Mono\", ui-monospace, monospace); font-size: 0.74rem; font-variant-numeric: tabular-nums; color: var(--ink-muted, #8792a7); background: rgba(13, 16, 23, 0.86); border: 1px solid var(--rule, #212735); border-radius: var(--radius-control, 999px); white-space: nowrap; } .ds-plate-readout strong { color: var(--accent, #e59348); font-weight: 400; }"
+    },
+    {
+      "name": "Engraved Mode Scale",
+      "kind": "nav",
+      "refersTo": "mode-row",
+      "description": "Right-rail project mode selector with decoupled in-place tune buttons and an active-only Inspect entry anchor.",
+      "html": "<nav class=\"ds-mode-scale\" aria-label=\"Resonant project modes\"><div class=\"ds-mode-row\" data-active=\"true\"><button type=\"button\" class=\"ds-mode-item\" aria-pressed=\"true\"><span class=\"ds-mode-top\"><span class=\"ds-mode-code\">mode 2 · 5</span><span class=\"ds-mode-stack\">Python 3.12+ · v0.1.1</span></span><span class=\"ds-mode-name\">localegate</span><span class=\"ds-mode-claim\">Fail-closed verification for local LLM tool calls</span></button><a class=\"ds-mode-jump\" href=\"#localegate\">Inspect entry <svg class=\"ds-jump-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 3.5v9M4.5 9 8 12.5 11.5 9\" /></svg></a></div><div class=\"ds-mode-row\" data-active=\"false\"><button type=\"button\" class=\"ds-mode-item\" aria-pressed=\"false\"><span class=\"ds-mode-top\"><span class=\"ds-mode-code\">mode 2 · 4</span><span class=\"ds-mode-stack\">Rust · crates.io 0.6.6</span></span><span class=\"ds-mode-name\">git-agecrypt</span><span class=\"ds-mode-claim\">Transparent Git secret encryption with age + SSH</span></button><a class=\"ds-mode-jump\" href=\"#git-agecrypt\">Inspect entry <svg class=\"ds-jump-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 3.5v9M4.5 9 8 12.5 11.5 9\" /></svg></a></div></nav>",
+      "css": ".ds-mode-scale { display: flex; flex-direction: column; max-width: 316px; } .ds-mode-row { border-top: 1px solid var(--rule, #212735); padding: 13px 6px 13px 0; display: flex; flex-direction: column; gap: 8px; transition: border-color 180ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), padding-left 220ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-mode-row:last-child { border-bottom: 1px solid var(--rule, #212735); } .ds-mode-row:hover { padding-left: 6px; border-top-color: var(--rule-strong, #313a4e); } .ds-mode-row[data-active=\"true\"] { border-top: 2px solid var(--accent, #e59348); padding-left: 6px; } .ds-mode-item { width: 100%; text-align: left; padding: 0; background: transparent; border: 0; display: flex; flex-direction: column; gap: 4px; cursor: pointer; } .ds-mode-item:focus-visible, .ds-mode-jump:focus-visible { outline: 2px solid var(--accent, #e59348); outline-offset: 3px; } .ds-mode-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .ds-mode-code { font-family: var(--font-mono, \"Fragment Mono\", ui-monospace, monospace); font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--ink-muted, #8792a7); transition: color 180ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-mode-row[data-active=\"true\"] .ds-mode-code { color: var(--accent, #e59348); } .ds-mode-stack { font-family: var(--font-mono, \"Fragment Mono\", ui-monospace, monospace); font-size: 0.72rem; color: var(--ink-muted, #8792a7); } .ds-mode-name { font-family: var(--font-display, \"Bricolage Grotesque\", ui-sans-serif, sans-serif); font-weight: 700; font-size: 1.5rem; line-height: 1.12; letter-spacing: -0.02em; color: var(--ink-mode, #cfd6e4); transition: color 180ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-mode-row[data-active=\"true\"] .ds-mode-name, .ds-mode-row:hover .ds-mode-name { color: var(--ink, #eef1f7); } .ds-mode-claim { font-family: var(--font-body, \"Atkinson Hyperlegible\", ui-sans-serif, sans-serif); font-size: 0.88rem; line-height: 1.4; color: var(--ink-secondary, #a1abc0); } .ds-mode-jump { display: none; width: fit-content; align-items: center; gap: 5px; font-family: var(--font-mono, \"Fragment Mono\", ui-monospace, monospace); font-size: 0.74rem; color: var(--accent, #e59348); text-decoration: none; } .ds-mode-row[data-active=\"true\"] .ds-mode-jump { display: inline-flex; } .ds-mode-jump:hover { color: var(--accent-hover, #f0a45d); } .ds-jump-icon { width: 15px; height: 15px; }"
+    },
+    {
+      "name": "Nodal Glyph Stamp",
+      "kind": "custom",
+      "refersTo": "glyph-box",
+      "description": "72px square anodized specimen stamp rendering a project's exact symmetric Chladni nodal contour as a clickable tune trigger.",
+      "html": "<div class=\"ds-glyph-col\"><button type=\"button\" class=\"ds-glyph-box\" aria-label=\"Tune plate to mode 2 · 5\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M12 12 L88 88 M88 12 L12 88 M50 10 C30 34 30 66 50 90 M50 10 C70 34 70 66 50 90 M10 50 C34 30 66 30 90 50 M10 50 C34 70 66 70 90 50\" /></svg></button><span class=\"ds-glyph-mode\">mode 2 · 5</span></div>",
+      "css": ".ds-glyph-col { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 8px; } .ds-glyph-box { width: 72px; height: 72px; padding: 6px; background: var(--plate, #0d1017); border: 1px solid var(--rule, #212735); border-radius: 8px; display: grid; place-items: center; cursor: pointer; transition: border-color 180ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-glyph-box:hover { border-color: var(--accent, #e59348); } .ds-glyph-box:focus-visible { outline: 2px solid var(--accent, #e59348); outline-offset: 3px; } .ds-glyph-box svg { width: 100%; height: 100%; display: block; } .ds-glyph-box path { fill: none; stroke: var(--ink, #eef1f7); stroke-width: 1.5; stroke-linecap: round; opacity: 0.85; } .ds-glyph-mode { font-family: var(--font-mono, \"Fragment Mono\", ui-monospace, monospace); font-size: 0.72rem; font-variant-numeric: tabular-nums; color: var(--ink-muted, #8792a7); }"
+    },
+    {
+      "name": "Ruled Ledger Row",
+      "kind": "card",
+      "refersTo": "ledger-row",
+      "description": "Shadowless three-column technical project entry separated by horizontal hairline rules directly on the obsidian bench.",
+      "html": "<article class=\"ds-ledger-row\"><div class=\"ds-ledger-meta\"><h3 class=\"ds-ledger-title\">git-agecrypt</h3><p class=\"ds-ledger-stack\">Rust · crates.io 0.6.6</p><p class=\"ds-ledger-status\">MIT OR Apache-2.0 · Sigstore verified</p></div><div class=\"ds-ledger-body\"><p class=\"ds-ledger-summary\">Modern, GPG-free alternative to git-crypt written in pure Rust using age v1, existing SSH keys, and hardware tokens.</p><ul class=\"ds-ledger-points\"><li>Transparent Git smudge/clean encryption for secrets, certs, and configs</li><li>Cross-platform releases with Sigstore provenance</li></ul></div></article>",
+      "css": ".ds-ledger-row { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); gap: 24px 32px; padding: 32px 0; border-top: 1px solid var(--rule, #212735); border-bottom: 1px solid var(--rule, #212735); background: transparent; color: var(--ink, #eef1f7); } .ds-ledger-title { margin: 0; font-family: var(--font-display, \"Bricolage Grotesque\", ui-sans-serif, sans-serif); font-weight: 700; font-size: 1.75rem; line-height: 1.12; letter-spacing: -0.02em; color: var(--ink, #eef1f7); } .ds-ledger-stack { margin: 8px 0 0; font-family: var(--font-mono, \"Fragment Mono\", ui-monospace, monospace); font-size: 0.78rem; color: var(--accent, #e59348); } .ds-ledger-status { margin: 4px 0 0; font-family: var(--font-mono, \"Fragment Mono\", ui-monospace, monospace); font-size: 0.75rem; color: var(--ink-muted, #8792a7); } .ds-ledger-body { display: flex; flex-direction: column; gap: 14px; max-width: 68ch; } .ds-ledger-summary { margin: 0; font-family: var(--font-body, \"Atkinson Hyperlegible\", ui-sans-serif, sans-serif); font-size: 1.08rem; line-height: 1.55; color: var(--ink, #eef1f7); } .ds-ledger-points { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; } .ds-ledger-points li { position: relative; padding-left: 18px; font-family: var(--font-body, \"Atkinson Hyperlegible\", ui-sans-serif, sans-serif); font-size: 0.94rem; line-height: 1.55; color: var(--ink-secondary, #a1abc0); } .ds-ledger-points li::before { content: \"\"; position: absolute; left: 0; top: 0.62em; width: 7px; height: 1.5px; background-color: var(--accent, #e59348); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Obsidian Acoustic Plate",
+    "overview": "This system treats a personal technical portfolio as a calibrated laboratory instrument on a dark obsidian bench rather than a marketing showcase. At the center of the first viewport sits a milled anodized Chladni plate where each shipped software system corresponds to a symmetric standing-wave eigenmode `(m, n)` over `[0, 1]^2`. Quartz sand settles onto curved mathematical nodal lines in cool silver-white, carries a subtle ambient tungsten-amber shimmer across settled grains, and flashes warm tungsten amber when mechanically excited—anchoring the entire color and motion vocabulary in physical acoustics.\n\nBelow the plate, the surface opens into a quiet engineering ledger carved purely by hairline steel rules and generous vertical rhythm. Typography pairs an expressive technical grotesk for names and project titles with a hyperlegible humanist sans for plain-spoken technical claims and a crisp tabular monospace for modes, stacks, and package versions. Every UI transition uses a single exponential settle curve (`cubic-bezier(0.16, 1, 0.3, 1)` at `180ms`–`280ms`), matching the damped mechanical settling of grains on metal while degrading cleanly to exact-math marching-squares SVG contours whenever WebGL is unavailable or reduced motion is requested.\n\nThe system explicitly rejects bright paper grounds, gold or brass palettes, exterior drop shadows, nested card grids, uppercase eyebrow labels above headings, floating decorative 3D blobs, and regional or geographic heritage motifs.",
+    "keyCharacteristics": [
+      "Dark obsidian bench framing a milled anodized plate with recessed inset depth, zero exterior drop shadows, and hairline rule structure.",
+      "Single tungsten-amber chromatic signal shared between active UI controls, focus indicators, four mid-edge plate tuning notches, and excited/shimmering Chladni sand.",
+      "Three self-hosted `.woff2` font families separating structural display (`Bricolage Grotesque`), high-legibility prose (`Atkinson Hyperlegible`), and true-weight `400` tabular telemetry (`Fragment Mono`).",
+      "Real-time Three.js GPU particle physics (`25,000` grains desktop / `11,500` compact) with saddle-point escape, exact-coordinate etched bezel (`±1.01`), and deterministic marching-squares SVG parity for reduced-motion and no-WebGL environments.",
+      "Decoupled mode-scale controls (tune in place vs. explicit `Inspect entry` anchor) and an understated engineering ledger with direct outbound evidence links."
+    ],
+    "rules": [
+      {
+        "name": "The Single Signal Rule",
+        "body": "Tungsten Amber (`#e59348`, hover `#f0a45d`) is the only chromatic accent in the entire system and is strictly reserved for active selection, primary live/registry links, focus rings, plate tuning notches, and acoustic grain energy; never introduce secondary brand hues or decorative colored badges.",
+        "section": "colors"
+      },
+      {
+        "name": "The Obsidian Contrast Rule",
+        "body": "Keep all text, icons, and nodal contours in the cool silver-to-steel neutral ramp against deep obsidian grounds (`#07080b`–`#0d1017`) so contrast meets WCAG 2.2 AA everywhere—including controls floating beside the active particle canvas—and never swap to light paper grounds or brass/gold fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Eyebrow Rule",
+        "body": "Never place uppercase kicker or eyebrow labels above headings; hierarchy comes directly from Bricolage Grotesque scale, tight negative tracking, and hairline section dividers.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Telemetry Rule",
+        "body": "Every numerical identifier—eigenmode pairs, semantic versions, study periods, and live plate readouts—renders in Fragment Mono at native `400` weight with `font-variant-numeric: tabular-nums` so columns and readouts never jitter when values change.",
+        "section": "typography"
+      },
+      {
+        "name": "The Engraved Plane Rule",
+        "body": "Surfaces cast zero exterior drop shadows at rest or on hover; physical depth is restricted to the milled inset recess on `.plate-shell`, while interactive state changes communicate through `1px`–`2px` border shifts, `6px` horizontal indents, or tonal fills.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No-Boxes-in-Boxes Rule",
+        "body": "Never wrap below-the-fold project entries, method paragraphs, or education items in bordered cards; let horizontal hairlines carry sectioning directly on the obsidian bench, reserving closed borders strictly for the primary plate shell, `72px` nodal glyph stamps, and the centered 404 panel.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the obsidian ground (`#07080b`) and anodized plate (`#0d1017`) free of exterior drop shadows, relying on the single milled inset shadow on `.plate-shell`, `1px` hairline rules (`#212735` / `#313a4e`), and luminance steps for structure.",
+      "Do reserve Tungsten Amber (`#e59348`, hover `#f0a45d`) exclusively for active mode indicators, active `Inspect entry` links, primary live/registry action pills, contact underlines, list markers, keyboard focus outlines, plate tuning notches, and acoustic sand energy.",
+      "Do keep every numerical coordinate, version, date, and telemetry counter in Fragment Mono at native `400` weight with `font-variant-numeric: tabular-nums`.",
+      "Do keep mode tuning decoupled from page scrolling (`.mode-item` tunes in place; `.mode-jump` navigates to the ledger entry) and keep every mode backed by exact-math SVG contours when WebGL is disabled or `prefers-reduced-motion: reduce` is active.",
+      "Do maintain self-hosted `.woff2` fonts (`Bricolage Grotesque`, `Atkinson Hyperlegible`, `Fragment Mono`) and inline `1.5px`-stroke SVGs with zero third-party runtime widgets or icon CDN calls."
+    ],
+    "donts": [
+      "Don't introduce light paper backgrounds, gold/brass palettes, or secondary accent hues that compete with Tungsten Amber.",
+      "Don't add exterior `box-shadow` elevations, glowing neon halos, or nested card boxes inside the below-the-fold engineering ledger.",
+      "Don't place uppercase eyebrow or kicker labels above section or project headings, or apply synthetic bold (`font-weight: 700`) to `Fragment Mono`.",
+      "Don't turn the WebGL plate into a 3D game, floating abstract blob, or non-interactive background loop; keep every motion tied directly to symmetric `[0, 1]` Chladni eigenmode physics and user input.",
+      "Don't include regional or geographic heritage motifs, resume PDF downloads, or third-party stats widgets on portfolio surfaces."
+    ]
+  }
+}
