@@ -21,7 +21,8 @@ export function generateChladniSvgPath(
 ): string {
   const usable = size - padding * 2;
   const grid: number[][] = Array.from({ length: resolution + 1 }, (_, iy) => {
-    const y = -1 + (2 * iy) / resolution;
+    // Map SVG top (iy = 0) to plate y = +1 so contours match Three.js (+Y up) 1:1
+    const y = 1 - (2 * iy) / resolution;
     return Array.from({ length: resolution + 1 }, (_, ix) => {
       const x = -1 + (2 * ix) / resolution;
       return chladniValue(x, y, m, n);
@@ -70,7 +71,7 @@ export function generateChladniSvgPath(
       } else if (pts.length === 4) {
         const center = chladniValue(
           -1 + (2 * (ix + 0.5)) / resolution,
-          -1 + (2 * (iy + 0.5)) / resolution,
+          1 - (2 * (iy + 0.5)) / resolution,
           m,
           n
         );
