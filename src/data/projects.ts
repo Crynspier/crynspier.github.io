@@ -106,19 +106,21 @@ export const FLAGSHIP_PROJECTS: ProjectEntry[] = [
     name: 'diffloom',
     mode: [3, 5],
     modeLabel: '3 · 5',
-    shortClaim: 'Unicode diff, match & patch engine with a C ABI',
-    stackLabel: 'Rust · CLI · C ABI',
-    statusTag: 'Fuzz-tested · bounded budgets',
+    shortClaim: 'Zero-dep Rust diff, match & fuzzy patch engine',
+    stackLabel: 'Rust · crates.io 0.2.0',
+    statusTag: 'MIT OR Apache-2.0 · #![forbid(unsafe_code)]',
     summary:
-      'Small native Rust core for computing Unicode-scalar text diffs, locating approximate matches, and serializing Diff Match Patch-compatible patches.',
+      'Zero-dependency Rust core (#![forbid(unsafe_code)]) modernizing Diff Match Patch with linear-space Myers bisect, deterministic DoS budgets, and Rust, C ABI v3, WASM/JS, and Python bindings.',
     problem:
-      'Historical Diff Match Patch ports rely on UTF-16 indexing quirks and lack bounded work limits or clean cross-language FFI ownership semantics.',
+      'Historical Diff Match Patch ports rely on diverging UTF-16 indexing, 65k u16 line caps, and wall-clock timeouts without strict resource budgets or multi-language ABI discipline.',
     details: [
-      'Unicode-scalar diffing with common prefix/suffix acceleration and configurable work/input/output budgets',
-      'Explicitly versioned C ABI with documented string ownership for cross-language integration',
-      'Cross-platform CI, exhaustive small-input regression suites, fuzz targets, and written compatibility spec',
+      'O(N + M) Myers bisect with u32 line-ID mode, max_work budgets, ResourcePolicy::Strict, and cooperative CancelToken',
+      'Explicit Unicode-scalar and UTF-16 (DmpJavaScript / DmpJava) compatibility profiles with DMP wire-format fuzzy patch apply',
+      'Single core powering crates.io (diffloom 0.2.0), C ABI v3, WebAssembly/JS, and Python bindings with fuzz targets and docs.rs API docs',
     ],
     links: [
+      { label: 'crates.io (diffloom 0.2.0)', href: 'https://crates.io/crates/diffloom', kind: 'registry' },
+      { label: 'docs.rs', href: 'https://docs.rs/diffloom', kind: 'repo' },
       { label: 'GitHub', href: 'https://github.com/Crynspier/diffloom', kind: 'repo' },
     ],
     featured: true,
@@ -176,6 +178,7 @@ export const PROFILE_DATA = {
   handle: 'Crynspier',
   email: 'leon.zjakic@gmail.com',
   github: 'https://github.com/Crynspier',
+  linkedin: 'https://www.linkedin.com/in/leonzjakic',
   focus:
     'Undergraduate informatics student at FOI (University of Zagreb) focusing on trustworthy AI, security, and software systems.',
   methodSummary:

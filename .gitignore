@@ -17,6 +17,7 @@ SETUP_GUIDE.md
 profile-readme/
 .claude/
 skills-lock.json
+linkedin-banner.png
 
 # Impeccable runtime/local-only directories (keep PRODUCT.md, DESIGN.md, .impeccable/config.json, .impeccable/surfaces/, .impeccable/design.json)
 .impeccable/questions/
