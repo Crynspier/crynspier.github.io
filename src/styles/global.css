@@ -216,6 +216,11 @@ button {
   color: var(--accent);
 }
 
+.plate-btn[aria-pressed="false"] .icon-play,
+.plate-btn[aria-pressed="true"] .icon-pause {
+  display: none;
+}
+
 .plate-hint {
   font-family: var(--font-mono);
   font-size: 0.72rem;

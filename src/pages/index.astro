@@ -48,6 +48,9 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
             <svg class="icon icon-pause" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
               <path d="M5.5 3.5v9M10.5 3.5v9" />
             </svg>
+            <svg class="icon icon-play" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 3.5 12.5 8 5 12.5V3.5Z" />
+            </svg>
             <span id="pause-plate-label">Pause sand</span>
           </button>
         </div>
@@ -314,6 +317,11 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
   const modeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-mode-index]'));
   const tuneButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tune-index]'));
 
+  const syncPauseUi = (isPaused: boolean) => {
+    pauseBtn?.setAttribute('aria-pressed', String(isPaused));
+    if (pauseLabel) pauseLabel.textContent = isPaused ? 'Resume sand' : 'Pause sand';
+  };
+
   if (arena) {
     const raw = arena.dataset.modes ?? '[]';
     const modes: ClientMode[] = JSON.parse(raw);
@@ -348,6 +356,7 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
       if (fallbackPath) fallbackPath.setAttribute('d', mode.largePath);
 
       controller?.setMode(index, excite);
+      syncPauseUi(false);
     };
 
     modeButtons.forEach((btn) => {
@@ -384,20 +393,14 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
 
     bowBtn?.addEventListener('click', () => {
       controller?.bowPulse();
-      if (pauseBtn && pauseLabel) {
-        pauseBtn.setAttribute('aria-pressed', 'false');
-        pauseLabel.textContent = 'Pause sand';
-      }
+      syncPauseUi(false);
     });
 
     pauseBtn?.addEventListener('click', () => {
       if (!controller) return;
       const next = !controller.isPaused();
       controller.setPaused(next);
-      pauseBtn.setAttribute('aria-pressed', String(next));
-      if (pauseLabel) {
-        pauseLabel.textContent = next ? 'Resume sand' : 'Pause sand';
-      }
+      syncPauseUi(next);
     });
 
     window.addEventListener('beforeunload', () => {

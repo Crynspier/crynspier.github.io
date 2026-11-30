@@ -464,12 +464,31 @@ export function mountChladniPlate(
       const changed = next.m !== targetM || next.n !== targetN;
       targetM = next.m;
       targetN = next.n;
+      if (paused) {
+        paused = false;
+        lastTime = performance.now();
+      }
       if (exciteBurst && changed) {
-        globalExcite = 0.94;
+        globalExcite = 0.96;
       }
     },
     bowPulse() {
       globalExcite = 1.0;
+      // Inject a direct acoustic shock into settled grains so nodal lines physically scatter and re-crystallize
+      for (let i = 0; i < particleCount; i++) {
+        const i2 = i * 2;
+        const i3 = i * 3;
+        const x = positions[i3];
+        const y = positions[i3 + 1];
+        const angle = rand() * Math.PI * 2;
+        const burst = 0.018 + rand() * 0.044;
+        const radial = 0.012 * (0.4 + rand() * 0.6);
+        const dist = Math.hypot(x, y) + 0.08;
+        velocities[i2] += Math.cos(angle) * burst + (x / dist) * radial;
+        velocities[i2 + 1] += Math.sin(angle) * burst + (y / dist) * radial;
+        energies[i] = Math.min(1, 0.72 + rand() * 0.28);
+      }
+      energyAttr.needsUpdate = true;
       if (paused) {
         paused = false;
         lastTime = performance.now();
