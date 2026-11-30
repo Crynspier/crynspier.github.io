@@ -108,9 +108,9 @@ export const FLAGSHIP_PROJECTS: ProjectEntry[] = [
     modeLabel: '3 · 5',
     shortClaim: 'Zero-dep Rust diff, match & fuzzy patch engine',
     stackLabel: 'Rust · crates.io 0.2.0',
-    statusTag: 'MIT OR Apache-2.0 · #![forbid(unsafe_code)]',
+    statusTag: 'MIT OR Apache-2.0 · safe Rust',
     summary:
-      'Zero-dependency Rust core (#![forbid(unsafe_code)]) modernizing Diff Match Patch with linear-space Myers bisect, deterministic DoS budgets, and Rust, C ABI v3, WASM/JS, and Python bindings.',
+      'Zero-dependency safe Rust core modernizing Diff Match Patch with linear-space Myers bisect, deterministic DoS budgets, and Rust, C ABI v3, WASM/JS, and Python bindings.',
     problem:
       'Historical Diff Match Patch ports rely on diverging UTF-16 indexing, 65k u16 line caps, and wall-clock timeouts without strict resource budgets or multi-language ABI discipline.',
     details: [

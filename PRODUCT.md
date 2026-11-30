@@ -50,7 +50,7 @@ A student who conceives, specifies and directs real systems projects, built with
 
 Verified 2026-11-30:
 - `agecrypt` on crates.io (v0.6.6): https://crates.io/crates/agecrypt; repo `Crynspier/git-agecrypt`, CI + release workflows, Sigstore provenance badge, MIT OR Apache-2.0.
-- `diffloom` & `diffloom-core` on crates.io (v0.2.0): https://crates.io/crates/diffloom · https://docs.rs/diffloom; zero-dep `#![forbid(unsafe_code)]`, linear-space Myers bisect, C ABI v3, WASM/JS, Python bindings.
+- `diffloom` & `diffloom-core` on crates.io (v0.2.0): https://crates.io/crates/diffloom · https://docs.rs/diffloom; zero-dep safe Rust, linear-space Myers bisect, C ABI v3, WASM/JS, Python bindings.
 - npm: `ee-first-modern` 0.1.5, `delegates-modern` 0.1.2, `toidentifier-modern` 0.2.1.
 - Live app: https://crynspier.github.io/cadenzal/
 - Repos with substantial READMEs: `localegate` (v0.1.1, MIT, Python 3.12+), `digestory` (Ruby, RFC 7616).
