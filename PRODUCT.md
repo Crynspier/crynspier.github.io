@@ -48,15 +48,19 @@ A student who conceives, specifies and directs real systems projects, built with
 
 ## Evidence on Hand
 
-Verified 2026-11-30:
+Verified 2026-12-02:
 - `agecrypt` on crates.io (v0.6.6): https://crates.io/crates/agecrypt; repo `Crynspier/git-agecrypt`, CI + release workflows, Sigstore provenance badge, MIT OR Apache-2.0.
-- `diffloom` & `diffloom-core` on crates.io (v0.2.0): https://crates.io/crates/diffloom · https://docs.rs/diffloom; zero-dep safe Rust, linear-space Myers bisect, C ABI v3, WASM/JS, Python bindings.
-- npm: `ee-first-modern` 0.1.5, `delegates-modern` 0.1.2, `toidentifier-modern` 0.2.1.
-- Live app: https://crynspier.github.io/cadenzal/
-- Repos with substantial READMEs: `localegate` (v0.1.1, MIT, Python 3.12+), `digestory` (Ruby, RFC 7616).
-- Resume: `C:\Users\leonz\Downloads\Leon_Zjakic_Resume.pdf` (education, skills, research interests); used as a text source only.
+- `diffloom` & `diffloom-core` on crates.io (v0.2.0): https://crates.io/crates/diffloom · https://docs.rs/diffloom; zero-dep safe Rust, linear-space Myers bisect, C ABI, WASM/JS, Python bindings.
+- npm: `ee-first-modern`, `delegates-modern`, `toidentifier-modern`.
+- Live apps:
+  - `modalsdf` (C99 + 15.35 KB `no_std` Wasm + WebGL2 modal audio & 3D Chladni): https://crynspier.github.io/modalsdf/
+  - `seedforge` (Rust + C99 + 6.07 KB `no_std` Wasm 72-byte PBR texture micro-codec): https://crynspier.github.io/seedforge/
+  - `spectremap` (C99 + Rust + GLSL/WGSL + 9.71 KB `no_std` Wasm Spectre monotile engine): https://crynspier.github.io/spectremap/
+  - `cadenzal` (TypeScript Web Audio MIR infinite music player): https://crynspier.github.io/cadenzal/
+  - `kajzajest` (Next.js 15 + Supabase real-time dining queue & menu PWA): https://kajzajest.vercel.app
+- GitHub-only systems repos with full READMEs & CI: `localegate` (MIT, Python 3.12+, live benchmark-v1 evals), `lockgauge` (MIT OR Apache-2.0, zero-dep Rust 28-probe file-locking diagnostic CLI), `digestory` (Ruby, RFC 7616).
 
-Absences (do not fabricate): `digestory` is **not published on RubyGems**; `localegate` is **not on PyPI**. No stars, downloads, users, testimonials, employers, or awards worth citing. GitHub stars are 0–1.
+Absences (do not fabricate): `digestory` is **not published on RubyGems**; `localegate` is **not on PyPI**; `lockgauge`, `seedforge`, `spectremap` are **not on crates.io**. No stars, downloads, users, testimonials, employers, or awards worth citing. GitHub stars are 0–1.
 
 ## Product Principles
 

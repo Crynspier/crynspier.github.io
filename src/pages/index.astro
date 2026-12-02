@@ -102,32 +102,51 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
           </div>
         </div>
 
-        <nav class="mode-scale" aria-label="Resonant project modes">
-          {FLAGSHIP_PROJECTS.map((project, index) => (
-            <div class="mode-row" data-mode-row={index} data-active={index === 0 ? 'true' : 'false'}>
-              <button
-                type="button"
-                class="mode-item"
-                data-mode-index={index}
-                data-target-id={project.id}
-                aria-pressed={index === 0 ? 'true' : 'false'}
-              >
-                <span class="mode-top">
-                  <span class="mode-code">mode {project.modeLabel}</span>
-                  <span class="mode-stack">{project.stackLabel}</span>
-                </span>
-                <span class="mode-name">{project.name}</span>
-                <span class="mode-claim">{project.shortClaim}</span>
-              </button>
-              <a class="mode-jump" href={`#${project.id}`}>
-                Inspect entry
-                <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M8 3.5v9M4.5 9 8 12.5 11.5 9" />
-                </svg>
-              </a>
+        <div class="mode-rail" id="mode-rail" data-scrollable="false" data-fade-top="false" data-fade-bottom="false">
+          <nav class="mode-scale" id="mode-scale" aria-label="Resonant project modes">
+            {FLAGSHIP_PROJECTS.map((project, index) => (
+              <div class="mode-row" data-mode-row={index} data-active={index === 0 ? 'true' : 'false'}>
+                <button
+                  type="button"
+                  class="mode-item"
+                  data-mode-index={index}
+                  data-target-id={project.id}
+                  aria-pressed={index === 0 ? 'true' : 'false'}
+                >
+                  <span class="mode-top">
+                    <span class="mode-code">mode {project.modeLabel}</span>
+                    <span class="mode-stack">{project.stackLabel}</span>
+                  </span>
+                  <span class="mode-name">{project.name}</span>
+                  <span class="mode-claim">{project.shortClaim}</span>
+                </button>
+                <a class="mode-jump" href={`#${project.id}`}>
+                  Inspect entry
+                  <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 3.5v9M4.5 9 8 12.5 11.5 9" />
+                  </svg>
+                </a>
+              </div>
+            ))}
+          </nav>
+
+          <div
+            class="mode-slider"
+            id="mode-slider"
+            role="scrollbar"
+            aria-controls="mode-scale"
+            aria-orientation="vertical"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-label="Scroll resonant project modes"
+            tabindex="0"
+          >
+            <div class="mode-slider-track" id="mode-slider-track" aria-hidden="true">
+              <div class="mode-slider-thumb" id="mode-slider-thumb"></div>
             </div>
-          ))}
-        </nav>
+          </div>
+        </div>
 
         <div class="plate-scroll-cue">
           <a class="scroll-link" href="#systems">
@@ -212,7 +231,6 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
                         <div class="npm-row">
                           <div class="npm-pkg">
                             <span class="npm-name">{pkg.name}</span>
-                            <span class="npm-ver">v{pkg.version}</span>
                           </div>
                           <p class="npm-desc">{pkg.summary}</p>
                           <div class="npm-actions">
@@ -288,7 +306,7 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
       <a href={`mailto:${PROFILE_DATA.email}`}>{PROFILE_DATA.email}</a>
       <a href={PROFILE_DATA.github} target="_blank" rel="noopener noreferrer">GitHub (@{PROFILE_DATA.handle})</a>
       <a href={PROFILE_DATA.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://crynspier.github.io/cadenzal/" target="_blank" rel="noopener noreferrer">Cadenzal Live</a>
+      <a href="#systems">Selected Systems</a>
       <a href="#top">Back to plate</a>
     </nav>
   </footer>
@@ -387,6 +405,7 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
       const index = Number(btn.dataset.tuneIndex);
       btn.addEventListener('click', () => {
         selectMode(index, true);
+        modeRows[index]?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         document.getElementById('top')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
@@ -406,5 +425,149 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
     window.addEventListener('beforeunload', () => {
       controller?.dispose();
     });
+  }
+
+  /* Custom vertical scroll slider synced with .mode-scale */
+  const modeRail = document.getElementById('mode-rail');
+  const modeScale = document.getElementById('mode-scale');
+  const modeSlider = document.getElementById('mode-slider');
+  const modeSliderTrack = document.getElementById('mode-slider-track');
+  const modeSliderThumb = document.getElementById('mode-slider-thumb');
+
+  if (modeRail && modeScale && modeSlider && modeSliderTrack && modeSliderThumb) {
+    let rafPending = false;
+    let isDragging = false;
+    let grabOffset = 0;
+
+    const getMetrics = () => {
+      const scrollHeight = modeScale.scrollHeight;
+      const clientHeight = modeScale.clientHeight;
+      const maxScroll = Math.max(0, scrollHeight - clientHeight);
+      const trackHeight = modeSliderTrack.clientHeight;
+      const thumbHeight =
+        scrollHeight > 0
+          ? Math.max(36, Math.min(trackHeight, Math.round((clientHeight / scrollHeight) * trackHeight)))
+          : trackHeight;
+      const maxThumbTravel = Math.max(0, trackHeight - thumbHeight);
+      return { scrollHeight, clientHeight, maxScroll, trackHeight, thumbHeight, maxThumbTravel };
+    };
+
+    const syncSlider = () => {
+      rafPending = false;
+      const { maxScroll, thumbHeight, maxThumbTravel } = getMetrics();
+      const scrollable = maxScroll > 2;
+      modeRail.setAttribute('data-scrollable', String(scrollable));
+
+      if (!scrollable) {
+        modeRail.setAttribute('data-fade-top', 'false');
+        modeRail.setAttribute('data-fade-bottom', 'false');
+        modeSlider.setAttribute('aria-valuenow', '0');
+        return;
+      }
+
+      const scrollTop = modeScale.scrollTop;
+      const ratio = Math.max(0, Math.min(1, scrollTop / maxScroll));
+      const thumbY = Math.round(ratio * maxThumbTravel);
+
+      modeSliderThumb.style.height = `${thumbHeight}px`;
+      modeSliderThumb.style.transform = `translate3d(-50%, ${thumbY}px, 0)`;
+
+      modeSlider.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+      modeRail.setAttribute('data-fade-top', String(scrollTop > 6));
+      modeRail.setAttribute('data-fade-bottom', String(scrollTop < maxScroll - 6));
+    };
+
+    const requestSync = () => {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(syncSlider);
+      }
+    };
+
+    const scrubToClientY = (clientY: number) => {
+      const { maxScroll, maxThumbTravel } = getMetrics();
+      if (maxScroll <= 0 || maxThumbTravel <= 0) return;
+      const trackRect = modeSliderTrack.getBoundingClientRect();
+      const nextThumbY = Math.max(0, Math.min(maxThumbTravel, clientY - trackRect.top - grabOffset));
+      modeScale.scrollTop = (nextThumbY / maxThumbTravel) * maxScroll;
+      syncSlider();
+    };
+
+    modeScale.addEventListener('scroll', requestSync, { passive: true });
+
+    modeSlider.addEventListener('pointerdown', (e) => {
+      const { maxScroll, thumbHeight } = getMetrics();
+      if (maxScroll <= 0) return;
+
+      e.preventDefault();
+      isDragging = true;
+      modeSlider.setPointerCapture(e.pointerId);
+      modeSlider.setAttribute('data-dragging', 'true');
+
+      const thumbRect = modeSliderThumb.getBoundingClientRect();
+      const hitThumb = e.clientY >= thumbRect.top && e.clientY <= thumbRect.bottom;
+      grabOffset = hitThumb ? e.clientY - thumbRect.top : thumbHeight * 0.5;
+
+      if (!hitThumb) {
+        scrubToClientY(e.clientY);
+      }
+    });
+
+    modeSlider.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      scrubToClientY(e.clientY);
+    });
+
+    const endDrag = (e: PointerEvent) => {
+      if (!isDragging) return;
+      isDragging = false;
+      modeSlider.removeAttribute('data-dragging');
+      if (modeSlider.hasPointerCapture(e.pointerId)) {
+        modeSlider.releasePointerCapture(e.pointerId);
+      }
+    };
+
+    modeSlider.addEventListener('pointerup', endDrag);
+    modeSlider.addEventListener('pointercancel', endDrag);
+
+    modeSlider.addEventListener('keydown', (e) => {
+      const { clientHeight, maxScroll } = getMetrics();
+      if (maxScroll <= 0) return;
+      const step = 96;
+      const page = Math.max(step, Math.round(clientHeight * 0.85));
+
+      switch (e.key) {
+        case 'ArrowDown':
+          e.preventDefault();
+          modeScale.scrollBy({ top: step, behavior: 'smooth' });
+          break;
+        case 'ArrowUp':
+          e.preventDefault();
+          modeScale.scrollBy({ top: -step, behavior: 'smooth' });
+          break;
+        case 'PageDown':
+          e.preventDefault();
+          modeScale.scrollBy({ top: page, behavior: 'smooth' });
+          break;
+        case 'PageUp':
+          e.preventDefault();
+          modeScale.scrollBy({ top: -page, behavior: 'smooth' });
+          break;
+        case 'Home':
+          e.preventDefault();
+          modeScale.scrollTo({ top: 0, behavior: 'smooth' });
+          break;
+        case 'End':
+          e.preventDefault();
+          modeScale.scrollTo({ top: maxScroll, behavior: 'smooth' });
+          break;
+      }
+    });
+
+    const railResizeObserver = new ResizeObserver(() => requestSync());
+    railResizeObserver.observe(modeScale);
+    railResizeObserver.observe(modeRail);
+    window.addEventListener('resize', requestSync, { passive: true });
+    syncSlider();
   }
 </script>
