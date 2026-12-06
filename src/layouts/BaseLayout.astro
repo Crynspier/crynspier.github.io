@@ -5,11 +5,17 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
+  skipHref?: string;
+  skipLabel?: string;
 }
 
 const {
   title = 'Leon Zjakić (Crynspier) — AI, Security & Software Systems',
   description = 'Portfolio and technical workshop of Leon Zjakić (Crynspier): trustworthy AI verification, Rust Git encryption, browser DSP, diff/patch engines, and modern open-source primitives.',
+  noindex = false,
+  skipHref = '#systems',
+  skipLabel = 'Skip to selected systems',
 } = Astro.props;
 ---
 
@@ -20,6 +26,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#07080b" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
@@ -44,7 +51,7 @@ const {
     <meta name="twitter:description" content={description} />
   </head>
   <body>
-    <a class="skip-link" href="#systems">Skip to selected systems</a>
+    <a class="skip-link" href={skipHref}>{skipLabel}</a>
     <slot />
   </body>
 </html>

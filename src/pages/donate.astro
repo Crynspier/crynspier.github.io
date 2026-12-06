@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROFILE_DATA } from '../data/projects';
+import { generateChladniSvgPath } from '../scripts/chladni-math';
+
+const revtag = '@crynspier';
+const revolutUrl = 'https://revolut.me/crynspier';
+const emblemPath = generateChladniSvgPath(2, 5, 100, 10, 34);
+---
+
+<BaseLayout
+  title="Donate — Leon Zjakić (Crynspier)"
+  description="Optional support for Leon Zjakić's open-source software and projects via Revolut."
+  noindex={true}
+  skipHref="#donate-main"
+  skipLabel="Skip to support options"
+>
+  <main class="donate-stage" id="donate-main">
+    <section class="donate-shell" aria-labelledby="donate-heading">
+      <div class="donate-body">
+        <div class="donate-header">
+          <div class="donate-emblem" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+              <path d={emblemPath} />
+            </svg>
+          </div>
+          <h1 id="donate-heading">Support open-source work</h1>
+        </div>
+
+        <p class="donate-lead">
+          Optional tip jar for {PROFILE_DATA.name} (<code>{PROFILE_DATA.handle}</code>) to help cover
+          open-source experiments and hosting. Every repository and web tool stays free—no perks,
+          tiers, or paywalls.
+        </p>
+
+        <div class="donate-actions">
+          <a
+            class="ext-link primary donate-cta"
+            href={revolutUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Donate via Revolut
+            <svg
+              class="icon"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            class="ext-link donate-copy"
+            id="copy-revtag-btn"
+            data-copy-value={revtag}
+          >
+            <svg
+              class="icon icon-copy"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="5.5" y="5.5" width="7" height="7" rx="1.2" />
+              <path d="M10.5 5.5V4.2A1.2 1.2 0 0 0 9.3 3H4.2A1.2 1.2 0 0 0 3 4.2v5.1a1.2 1.2 0 0 0 1.2 1.2h1.3" />
+            </svg>
+            <svg
+              class="icon icon-check"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+            </svg>
+            <span id="copy-revtag-label">Copy {revtag}</span>
+          </button>
+        </div>
+
+        <p class="donate-note">
+          Accepts <strong>Revolut</strong>, <strong>Apple Pay</strong>, <strong>Google Pay</strong>,
+          and <strong>debit/credit cards</strong> directly in the browser—no Revolut account needed.
+        </p>
+
+        <dl class="donate-meta">
+          <div>
+            <dt>Direct link</dt>
+            <dd>
+              <a href={revolutUrl} target="_blank" rel="noopener noreferrer">revolut.me/crynspier</a>
+            </dd>
+          </div>
+          <div>
+            <dt>Revtag</dt>
+            <dd>{revtag}</dd>
+          </div>
+        </dl>
+
+        <nav class="donate-foot" aria-label="Return navigation">
+          <a class="scroll-link" href="/">
+            <svg
+              class="icon"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12.5 8h-9M7 4.5 3.5 8 7 11.5" />
+            </svg>
+            Return to portfolio
+          </a>
+          <a class="scroll-link" href={PROFILE_DATA.github} target="_blank" rel="noopener noreferrer">
+            github.com/Crynspier
+            <svg
+              class="icon"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+            </svg>
+          </a>
+        </nav>
+      </div>
+
+      <aside class="donate-qr-panel" aria-label="Scannable Revolut payment QR code">
+        <div class="donate-qr-frame">
+          <svg
+            class="donate-qr-svg"
+            viewBox="0 0 33 33"
+            shape-rendering="crispEdges"
+            role="img"
+            aria-label="QR code linking to https://revolut.me/crynspier"
+          >
+            <path fill="#eef1f7" d="M0 0h33v33H0z" />
+            <path
+              stroke="#0d1017"
+              d="M2 2.5h7m5 0h4m1 0h4m1 0h7M2 3.5h1m5 0h1m2 0h3m1 0h5m2 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h6m1 0h1m2 0h1m3 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h2m2 0h2m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h3m6 0h2m3 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1M2 10.5h1m1 0h5m4 0h1m4 0h2m2 0h1m1 0h5M3 11.5h1m1 0h2m2 0h1m5 0h3m3 0h6m3 0h1M3 12.5h2m1 0h1m1 0h1m3 0h7m1 0h1m1 0h1m1 0h2M2 13.5h1m2 0h2m5 0h2m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1M3 14.5h1m1 0h2m1 0h1m2 0h2m3 0h2m1 0h1m7 0h2M2 15.5h2m1 0h1m4 0h5m2 0h6m1 0h3m3 0h1M2 16.5h1m2 0h6m3 0h1m5 0h1m1 0h1m4 0h2M4 17.5h1m4 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m2 0h2m2 0h1M5 18.5h1m2 0h1m2 0h2m5 0h2m1 0h1m3 0h1m1 0h2M2 19.5h1m1 0h2m1 0h1m2 0h1m1 0h1m2 0h3m2 0h2m2 0h3m1 0h1m1 0h1M2 20.5h1m3 0h3m3 0h2m1 0h4m3 0h1m2 0h2m1 0h1M2 21.5h1m2 0h3m3 0h1m3 0h1m1 0h1m4 0h2m1 0h2m2 0h1M2 22.5h1m1 0h6m1 0h1m2 0h1m1 0h2m1 0h1m2 0h5m1 0h3M10 23.5h3m1 0h1m2 0h2m3 0h1m3 0h5M2 24.5h7m3 0h1m6 0h4m1 0h1m1 0h3M2 25.5h1m5 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h3m3 0h1m2 0h1M2 26.5h1m1 0h3m1 0h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h5m1 0h1m1 0h1M2 27.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m1 0h3m1 0h1m3 0h2M2 28.5h1m1 0h3m1 0h1m1 0h2m1 0h7m1 0h9M2 29.5h1m5 0h1m2 0h2m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1M2 30.5h7m1 0h1m1 0h3m2 0h1m3 0h1m1 0h2m1 0h3"
+            />
+          </svg>
+        </div>
+        <p class="donate-qr-caption">Scan with phone camera</p>
+      </aside>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  const copyBtn = document.getElementById('copy-revtag-btn');
+  const copyLabel = document.getElementById('copy-revtag-label');
+
+  if (copyBtn && copyLabel) {
+    const value = copyBtn.dataset.copyValue ?? '@crynspier';
+    let resetTimer: number | undefined;
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(value);
+        copyBtn.setAttribute('data-copied', 'true');
+        copyLabel.textContent = `Copied ${value}`;
+      } catch {
+        copyLabel.textContent = value;
+      }
+
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        copyBtn.removeAttribute('data-copied');
+        copyLabel.textContent = `Copy ${value}`;
+      }, 2200);
+    });
+  }
+</script>
