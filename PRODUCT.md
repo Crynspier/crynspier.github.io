@@ -34,7 +34,7 @@ A student who conceives, specifies and directs real systems projects, built with
 
 - Static site; must work without WebGL (mobile, low-power devices, `prefers-reduced-motion`), and all content must be readable without the 3D scene.
 - Binding interaction requirement from Leon: genuinely interactive Three.js/WebGL, **not a game** (no driving or walking around a 3D world).
-- No custom domain for now: served from the Cloudflare `*.workers.dev` URL and the `Crynspier/crynspier.github.io` repo.
+- No custom domain for now: served from `crynspier.pages.dev` and `crynspier.github.io` (`Crynspier/crynspier.github.io`).
 - No third-party runtime widgets (stats cards, visitor counters).
 - **No location or regional heritage motifs (binding):** Avoid mentioning Varaždin, Osijek, Croatia, or Glagolitic motifs in public site or GitHub README copy (keep education simply as FOI / University of Zagreb without geographic emphasis).
 - **Dark, controlled register (binding):** Avoid overly bright/light grounds or gold/brass palettes; commit to a deep obsidian/anodized dark palette with high-craft GPU interactivity.
