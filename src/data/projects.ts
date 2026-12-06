@@ -123,6 +123,30 @@ export const FLAGSHIP_PROJECTS: ProjectEntry[] = [
     featured: true,
   },
   {
+    id: 'kadvlak',
+    slug: 'kadvlak',
+    name: 'kadvlak',
+    mode: [1, 6],
+    modeLabel: '1 · 6',
+    shortClaim: 'Offline-first rail timetable, RAPTOR router & live track map',
+    stackLabel: 'TypeScript · MapLibre · Live',
+    statusTag: 'MIT · RAPTOR routing · Cloudflare D1',
+    summary:
+      'Independent open-source Web + PWA passenger rail planner pairing full-day multi-leg RAPTOR transfer routing over official GTFS schedules with interactive curved-track maps and rail-replacement bus routing.',
+    problem:
+      'Legacy rail timetable portals make multi-transfer itinerary planning opaque, bury track-work replacement bus detours in plain-text notices, and fail under patchy mobile signal aboard trains.',
+    details: [
+      'Full-day RAPTOR routing engine (0–3 transfers) across 460 stations and stops with delay-simulation transfer risk scoring and live station departure/arrival boards',
+      'MapLibre GL + OpenFreeMap rail corridor visualization displaying schedule-estimated trains, focused trip geometry, and OSRM road routes for rail-replacement buses alongside dimmed closed track',
+      'Automated 15-minute advisory ingestion and 30-day delay analytics on Cloudflare Workers (Hono) + D1, paired with a compact offline-cached bilingual PWA and browser-only location history',
+    ],
+    links: [
+      { label: 'Launch Web App', href: 'https://kadvlak.pages.dev', kind: 'live' },
+      { label: 'GitHub', href: 'https://github.com/Crynspier/kadvlak', kind: 'repo' },
+    ],
+    featured: true,
+  },
+  {
     id: 'seedforge',
     slug: 'seedforge',
     name: 'seedforge',

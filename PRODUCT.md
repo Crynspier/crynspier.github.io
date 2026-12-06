@@ -48,11 +48,12 @@ A student who conceives, specifies and directs real systems projects, built with
 
 ## Evidence on Hand
 
-Verified 2026-12-02:
+Verified 2026-12-06:
 - `agecrypt` on crates.io (v0.6.6): https://crates.io/crates/agecrypt; repo `Crynspier/git-agecrypt`, CI + release workflows, Sigstore provenance badge, MIT OR Apache-2.0.
 - `diffloom` & `diffloom-core` on crates.io (v0.2.0): https://crates.io/crates/diffloom · https://docs.rs/diffloom; zero-dep safe Rust, linear-space Myers bisect, C ABI, WASM/JS, Python bindings.
 - npm: `ee-first-modern`, `delegates-modern`, `toidentifier-modern`.
 - Live apps:
+  - `kadvlak` (TypeScript + React 19 + MapLibre GL + Hono/Cloudflare Workers + D1, RAPTOR rail routing & offline PWA, MIT): https://kadvlak.pages.dev
   - `modalsdf` (C99 + 15.35 KB `no_std` Wasm + WebGL2 modal audio & 3D Chladni): https://crynspier.github.io/modalsdf/
   - `seedforge` (Rust + C99 + 6.07 KB `no_std` Wasm 72-byte PBR texture micro-codec): https://crynspier.github.io/seedforge/
   - `spectremap` (C99 + Rust + GLSL/WGSL + 9.71 KB `no_std` Wasm Spectre monotile engine): https://crynspier.github.io/spectremap/

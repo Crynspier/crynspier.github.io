@@ -6,7 +6,7 @@ Personal portfolio and technical workshop for Leon Zjakić (`Crynspier`), built 
 
 ## Overview
 
-- **Interactive Chladni Plate (`src/scripts/chladni-plate.ts`)**: Three.js GPU particle simulation (`25,000` grains on desktop, `11,500` below `768px`, DPR capped at `2`) mapping five resonant eigenmodes `(m, n)` to featured systems (`localegate`, `git-agecrypt`, `cadenzal`, `diffloom`, and `digestory · npm`).
+- **Interactive Chladni Plate (`src/scripts/chladni-plate.ts`)**: Three.js GPU particle simulation (`25,000` grains on desktop, `11,500` below `768px`, DPR capped at `2`) mapping eleven resonant eigenmodes `(m, n)` to featured systems (`localegate`, `lockgauge`, `modalsdf`, `git-agecrypt`, `kadvlak`, `seedforge`, `spectremap`, `cadenzal`, `diffloom`, `kajzajest`, and `digestory · npm`) via a scrollable right-hand mode rail with a custom vertical slider.
 - **Reduced-Motion & No-WebGL Fallback (`src/scripts/chladni-math.ts`)**: Generates exact marching-squares SVG nodal contours server-side when `prefers-reduced-motion: reduce` is enabled or WebGL is unavailable, alongside viewport/tab auto-pause and a manual pause/excite toggle.
 - **Self-Hosted Typography (`public/fonts/`)**: Ships local `.woff2` subsets (`latin` and `latin-ext`) for `Bricolage Grotesque`, `Atkinson Hyperlegible`, and `Fragment Mono`.
 
