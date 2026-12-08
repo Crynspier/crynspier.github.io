@@ -26,6 +26,7 @@ npm run dev
 | Command | Description |
 | :--- | :--- |
 | `npm run dev` | Start the local Astro development server (`astro dev`). |
+| `npm test` | Run unit tests for Chladni eigenmode math and project catalog integrity (`node --test`). |
 | `npm run build` | Run Astro/TypeScript checks and build static output to `./dist` (`astro check && astro build`). |
 | `npm run preview` | Serve the built `./dist` output locally (`astro preview`). |
 
