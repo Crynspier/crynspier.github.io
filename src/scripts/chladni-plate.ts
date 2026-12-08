@@ -1,5 +1,3 @@
-import * as THREE from 'three';
-
 export interface ChladniMode {
   id: string;
   m: number;
@@ -14,11 +12,15 @@ export interface ChladniController {
   dispose: () => void;
 }
 
-const VERTEX_SHADER = /* glsl */ `
+const PARTICLE_VERT = /* glsl */ `
+  precision mediump float;
+
+  attribute vec2 aPos;
   attribute float aSize;
   attribute float aEnergy;
   attribute float aSeed;
 
+  uniform vec2 uScale;
   uniform float uPixelRatio;
   uniform float uTime;
 
@@ -29,17 +31,17 @@ const VERTEX_SHADER = /* glsl */ `
   void main() {
     vEnergy = aEnergy;
     vSeed = aSeed;
-    vShimmer = 0.5 + 0.5 * sin(uTime * 2.1 + aSeed * 37.0 + position.x * 4.5 + position.y * 4.5);
+    vShimmer = 0.5 + 0.5 * sin(uTime * 2.1 + aSeed * 37.0 + aPos.x * 4.5 + aPos.y * 4.5);
 
-    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-    gl_Position = projectionMatrix * mvPosition;
-
+    gl_Position = vec4(aPos * uScale, 0.0, 1.0);
     float size = aSize * uPixelRatio * (1.0 + aEnergy * 0.42);
     gl_PointSize = clamp(size, 1.25, 5.2);
   }
 `;
 
-const FRAGMENT_SHADER = /* glsl */ `
+const PARTICLE_FRAG = /* glsl */ `
+  precision mediump float;
+
   varying float vEnergy;
   varying float vSeed;
   varying float vShimmer;
@@ -66,9 +68,75 @@ const FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
+const LINE_VERT = /* glsl */ `
+  precision mediump float;
+
+  attribute vec2 aPos;
+  uniform vec2 uScale;
+
+  void main() {
+    gl_Position = vec4(aPos * uScale, 0.0, 1.0);
+  }
+`;
+
+const LINE_FRAG = /* glsl */ `
+  precision mediump float;
+
+  uniform vec4 uColor;
+
+  void main() {
+    gl_FragColor = uColor;
+  }
+`;
+
 const PLATE_LIMIT = 0.96;
 const FRAME_EXTENT = 1.01;
 const CAMERA_PAD = 1.05;
+
+function compileProgram(
+  gl: WebGLRenderingContext,
+  vertSrc: string,
+  fragSrc: string
+): WebGLProgram | null {
+  const vs = gl.createShader(gl.VERTEX_SHADER);
+  const fs = gl.createShader(gl.FRAGMENT_SHADER);
+  if (!vs || !fs) return null;
+
+  gl.shaderSource(vs, vertSrc);
+  gl.compileShader(vs);
+  if (!gl.getShaderParameter(vs, gl.COMPILE_STATUS)) {
+    gl.deleteShader(vs);
+    gl.deleteShader(fs);
+    return null;
+  }
+
+  gl.shaderSource(fs, fragSrc);
+  gl.compileShader(fs);
+  if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)) {
+    gl.deleteShader(vs);
+    gl.deleteShader(fs);
+    return null;
+  }
+
+  const prog = gl.createProgram();
+  if (!prog) {
+    gl.deleteShader(vs);
+    gl.deleteShader(fs);
+    return null;
+  }
+
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  gl.deleteShader(vs);
+  gl.deleteShader(fs);
+
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    gl.deleteProgram(prog);
+    return null;
+  }
+  return prog;
+}
 
 export function mountChladniPlate(
   container: HTMLElement,
@@ -80,60 +148,62 @@ export function mountChladniPlate(
     return null;
   }
 
-  let renderer: THREE.WebGLRenderer;
-  try {
-    renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance',
-    });
-  } catch {
+  // Measure container BEFORE inserting canvas to avoid a forced synchronous reflow
+  const initialRect = container.getBoundingClientRect();
+  const isCompact = window.innerWidth < 768;
+  const particleCount = isCompact ? 8500 : 22000;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'chladni-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+
+  const gl = canvas.getContext('webgl', {
+    antialias: true,
+    alpha: true,
+    depth: false,
+    stencil: false,
+    powerPreference: 'high-performance',
+    preserveDrawingBuffer: false,
+  });
+
+  if (!gl) {
     return null;
   }
 
-  const isCompact = window.innerWidth < 768;
-  const particleCount = isCompact ? 11500 : 25000;
-  const maxDpr = Math.min(window.devicePixelRatio || 1, 2);
+  const particleProg = compileProgram(gl, PARTICLE_VERT, PARTICLE_FRAG);
+  const lineProg = compileProgram(gl, LINE_VERT, LINE_FRAG);
+  if (!particleProg || !lineProg) {
+    if (particleProg) gl.deleteProgram(particleProg);
+    if (lineProg) gl.deleteProgram(lineProg);
+    return null;
+  }
 
-  renderer.setPixelRatio(maxDpr);
-  renderer.setClearColor(0x000000, 0);
-  renderer.domElement.className = 'chladni-canvas';
-  renderer.domElement.setAttribute('aria-hidden', 'true');
-  container.appendChild(renderer.domElement);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-CAMERA_PAD, CAMERA_PAD, CAMERA_PAD, -CAMERA_PAD, 0.1, 10);
-  camera.position.z = 2;
-
-  // Etched square plate bezel + corner tick marks rendered in exact plate coordinates
-  // so sand grains (clamped to +/-0.96) can never overhang the frame at any viewport ratio.
+  // Etched square plate bezel + 4 mid-edge tuning notches
   const framePts = new Float32Array([
-    -FRAME_EXTENT, -FRAME_EXTENT, -0.1,
-     FRAME_EXTENT, -FRAME_EXTENT, -0.1,
-     FRAME_EXTENT,  FRAME_EXTENT, -0.1,
-    -FRAME_EXTENT,  FRAME_EXTENT, -0.1,
+    -FRAME_EXTENT, -FRAME_EXTENT,
+     FRAME_EXTENT, -FRAME_EXTENT,
+     FRAME_EXTENT,  FRAME_EXTENT,
+    -FRAME_EXTENT,  FRAME_EXTENT,
   ]);
-  const frameGeo = new THREE.BufferGeometry();
-  frameGeo.setAttribute('position', new THREE.BufferAttribute(framePts, 3));
-  const frameMat = new THREE.LineBasicMaterial({ color: 0x252c3b, transparent: true, opacity: 0.78 });
-  const frameLoop = new THREE.LineLoop(frameGeo, frameMat);
-  scene.add(frameLoop);
 
   const tick = 0.045;
   const tickPts = new Float32Array([
-    // mid-edge tuning notches
-    0, FRAME_EXTENT, -0.05, 0, FRAME_EXTENT - tick, -0.05,
-    0, -FRAME_EXTENT, -0.05, 0, -FRAME_EXTENT + tick, -0.05,
-    FRAME_EXTENT, 0, -0.05, FRAME_EXTENT - tick, 0, -0.05,
-    -FRAME_EXTENT, 0, -0.05, -FRAME_EXTENT + tick, 0, -0.05,
+    0, FRAME_EXTENT, 0, FRAME_EXTENT - tick,
+    0, -FRAME_EXTENT, 0, -FRAME_EXTENT + tick,
+    FRAME_EXTENT, 0, FRAME_EXTENT - tick, 0,
+    -FRAME_EXTENT, 0, -FRAME_EXTENT + tick, 0,
   ]);
-  const tickGeo = new THREE.BufferGeometry();
-  tickGeo.setAttribute('position', new THREE.BufferAttribute(tickPts, 3));
-  const tickMat = new THREE.LineBasicMaterial({ color: 0xe59348, transparent: true, opacity: 0.55 });
-  const tickLines = new THREE.LineSegments(tickGeo, tickMat);
-  scene.add(tickLines);
 
-  const positions = new Float32Array(particleCount * 3);
+  const frameBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, frameBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, framePts, gl.STATIC_DRAW);
+
+  const tickBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, tickBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, tickPts, gl.STATIC_DRAW);
+
+  const positions = new Float32Array(particleCount * 2);
   const velocities = new Float32Array(particleCount * 2);
   const sizes = new Float32Array(particleCount);
   const energies = new Float32Array(particleCount);
@@ -145,69 +215,90 @@ export function mountChladniPlate(
     return rngState / 4294967296;
   };
 
+  // Tail-order the 14% warm tungsten shimmer grains so NormalBlending keeps them visible
   const warmStart = Math.floor(particleCount * 0.86);
   for (let i = 0; i < particleCount; i++) {
-    const i3 = i * 3;
+    const i2 = i * 2;
     const isWarm = i >= warmStart;
-    // Map seed into [0, 0.83) for cool quartz and [0.85, 1.0) for warm tungsten grains drawn last
-    const seed = isWarm ? 0.85 + rand() * 0.15 : rand() * 0.83;
-    positions[i3] = (rand() * 2 - 1) * PLATE_LIMIT;
-    positions[i3 + 1] = (rand() * 2 - 1) * PLATE_LIMIT;
-    positions[i3 + 2] = isWarm ? 0.02 : 0;
+    positions[i2] = (rand() * 2 - 1) * PLATE_LIMIT;
+    positions[i2 + 1] = (rand() * 2 - 1) * PLATE_LIMIT;
     sizes[i] = isWarm ? 2.1 + rand() * 1.1 : 1.35 + rand() * 1.35;
-    energies[i] = 0.16;
-    seeds[i] = seed;
+    energies[i] = 0.22;
+    seeds[i] = isWarm ? 0.85 + rand() * 0.15 : rand() * 0.83;
   }
 
-  const geometry = new THREE.BufferGeometry();
-  const positionAttr = new THREE.BufferAttribute(positions, 3);
-  positionAttr.setUsage(THREE.DynamicDrawUsage);
-  const energyAttr = new THREE.BufferAttribute(energies, 1);
-  energyAttr.setUsage(THREE.DynamicDrawUsage);
+  const posBuf = gl.createBuffer();
+  const sizeBuf = gl.createBuffer();
+  const energyBuf = gl.createBuffer();
+  const seedBuf = gl.createBuffer();
 
-  geometry.setAttribute('position', positionAttr);
-  geometry.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
-  geometry.setAttribute('aEnergy', energyAttr);
-  geometry.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 1));
+  gl.bindBuffer(gl.ARRAY_BUFFER, sizeBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, sizes, gl.STATIC_DRAW);
 
-  const material = new THREE.ShaderMaterial({
-    vertexShader: VERTEX_SHADER,
-    fragmentShader: FRAGMENT_SHADER,
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.NormalBlending,
-    uniforms: {
-      uPixelRatio: { value: maxDpr },
-      uTime: { value: 0 },
-    },
-  });
+  gl.bindBuffer(gl.ARRAY_BUFFER, seedBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
 
-  const points = new THREE.Points(geometry, material);
-  scene.add(points);
+  gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, positions, gl.DYNAMIC_DRAW);
 
-  let targetM = modes[initialModeIndex]?.m ?? 1;
-  let targetN = modes[initialModeIndex]?.n ?? 3;
+  gl.bindBuffer(gl.ARRAY_BUFFER, energyBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, energies, gl.DYNAMIC_DRAW);
+
+  const pLoc = {
+    aPos: gl.getAttribLocation(particleProg, 'aPos'),
+    aSize: gl.getAttribLocation(particleProg, 'aSize'),
+    aEnergy: gl.getAttribLocation(particleProg, 'aEnergy'),
+    aSeed: gl.getAttribLocation(particleProg, 'aSeed'),
+    uScale: gl.getUniformLocation(particleProg, 'uScale'),
+    uPixelRatio: gl.getUniformLocation(particleProg, 'uPixelRatio'),
+    uTime: gl.getUniformLocation(particleProg, 'uTime'),
+  };
+
+  const lLoc = {
+    aPos: gl.getAttribLocation(lineProg, 'aPos'),
+    uScale: gl.getUniformLocation(lineProg, 'uScale'),
+    uColor: gl.getUniformLocation(lineProg, 'uColor'),
+  };
+
+  gl.disable(gl.DEPTH_TEST);
+  gl.enable(gl.BLEND);
+  gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.clearColor(0, 0, 0, 0);
+
+  let targetM = modes[initialModeIndex]?.m ?? 2;
+  let targetN = modes[initialModeIndex]?.n ?? 5;
   let currentM = targetM;
   let currentN = targetN;
 
-  let globalExcite = 0.24;
+  let globalExcite = 0.22;
   let paused = false;
   let isVisible = true;
   let disposed = false;
   let rafId = 0;
   let elapsed = 0;
+  let scaleX = 1 / CAMERA_PAD;
+  let scaleY = 1 / CAMERA_PAD;
+
+  // Spread initial crystalization across early animation frames instead of one blocking tick
+  let warmupStepsRemaining = isCompact ? 16 : 20;
+  let activeFramesLeft = 180;
+  let lastIdleDraw = 0;
 
   const pointer = { x: 0, y: 0, active: false, pressing: false, speed: 0 };
 
-  const preSettle = (steps: number) => {
+  const wakePhysics = (frames = 180) => {
+    activeFramesLeft = Math.max(activeFramesLeft, frames);
+  };
+
+  const runSettlePasses = (passes: number) => {
     const halfPi = Math.PI * 0.5;
     const mPi = currentM * Math.PI;
     const nPi = currentN * Math.PI;
-    for (let s = 0; s < steps; s++) {
+    for (let s = 0; s < passes; s++) {
       for (let i = 0; i < particleCount; i++) {
-        const i3 = i * 3;
-        let x = positions[i3];
-        let y = positions[i3 + 1];
+        const i2 = i * 2;
+        let x = positions[i2];
+        let y = positions[i2 + 1];
         const u = (x + 1) * 0.5;
         const v = (y + 1) * 0.5;
 
@@ -218,60 +309,115 @@ export function mountChladniPlate(
         const z = cnu * cmv + cmu * cnv;
         const absZ = Math.abs(z);
 
-        const dzdx = (-currentN * halfPi * Math.sin(nPi * u) * cmv) - (currentM * halfPi * Math.sin(mPi * u) * cnv);
-        const dzdy = (-currentM * halfPi * cnu * Math.sin(mPi * v)) - (currentN * halfPi * cmu * Math.sin(nPi * v));
+        const dzdx = -currentN * halfPi * Math.sin(nPi * u) * cmv - currentM * halfPi * Math.sin(mPi * u) * cnv;
+        const dzdy = -currentM * halfPi * cnu * Math.sin(mPi * v) - currentN * halfPi * cmu * Math.sin(nPi * v);
         const gradMag = Math.sqrt(dzdx * dzdx + dzdy * dzdy);
 
         if (gradMag < 0.36) {
-          // Escape zero-gradient crossings and saddles cleanly instead of clumping
           x += (rand() - 0.5) * 0.16;
           y += (rand() - 0.5) * 0.16;
         } else {
-          const step = 0.052 / (gradMag + 0.18);
-          x -= z * dzdx * step + (rand() - 0.5) * absZ * 0.022;
-          y -= z * dzdy * step + (rand() - 0.5) * absZ * 0.022;
+          const step = 0.056 / (gradMag + 0.18);
+          x -= z * dzdx * step + (rand() - 0.5) * absZ * 0.02;
+          y -= z * dzdy * step + (rand() - 0.5) * absZ * 0.02;
         }
 
         if (x < -PLATE_LIMIT || x > PLATE_LIMIT) x = (rand() * 2 - 1) * (PLATE_LIMIT - 0.03);
         if (y < -PLATE_LIMIT || y > PLATE_LIMIT) y = (rand() * 2 - 1) * (PLATE_LIMIT - 0.03);
-        positions[i3] = x;
-        positions[i3 + 1] = y;
+        positions[i2] = x;
+        positions[i2 + 1] = y;
         energies[i] = Math.min(1, absZ * 0.42);
       }
     }
-    positionAttr.needsUpdate = true;
-    energyAttr.needsUpdate = true;
   };
 
-  preSettle(28);
+  // Run just 5 fast passes before first draw so the Chladni pattern is immediately recognizable
+  // without causing a long main-thread task; remaining passes finish smoothly over early frames.
+  runSettlePasses(5);
 
-  const resize = () => {
-    const rect = container.getBoundingClientRect();
-    const width = Math.max(1, Math.floor(rect.width));
-    const height = Math.max(1, Math.floor(rect.height));
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const uploadDynamicBuffers = () => {
+    gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, positions);
+    gl.bindBuffer(gl.ARRAY_BUFFER, energyBuf);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, energies);
+  };
 
-    renderer.setPixelRatio(dpr);
-    renderer.setSize(width, height, false);
-    material.uniforms.uPixelRatio.value = dpr;
+  uploadDynamicBuffers();
 
-    const aspect = width / height;
+  const applySize = (width: number, height: number) => {
+    const w = Math.max(1, Math.floor(width));
+    const h = Math.max(1, Math.floor(height));
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+
+    const aspect = w / h;
     if (aspect >= 1) {
-      camera.left = -CAMERA_PAD * aspect;
-      camera.right = CAMERA_PAD * aspect;
-      camera.top = CAMERA_PAD;
-      camera.bottom = -CAMERA_PAD;
+      scaleX = 1 / (CAMERA_PAD * aspect);
+      scaleY = 1 / CAMERA_PAD;
     } else {
-      camera.left = -CAMERA_PAD;
-      camera.right = CAMERA_PAD;
-      camera.top = CAMERA_PAD / aspect;
-      camera.bottom = -CAMERA_PAD / aspect;
+      scaleX = 1 / CAMERA_PAD;
+      scaleY = aspect / CAMERA_PAD;
     }
-    camera.updateProjectionMatrix();
   };
 
-  resize();
-  const resizeObserver = new ResizeObserver(resize);
+  applySize(initialRect.width, initialRect.height);
+
+  const drawScene = () => {
+    gl.clear(gl.COLOR_BUFFER_BIT);
+
+    // 1. Etched obsidian plate bezel + amber tuning ticks
+    gl.useProgram(lineProg);
+    gl.uniform2f(lLoc.uScale, scaleX, scaleY);
+    gl.enableVertexAttribArray(lLoc.aPos);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, frameBuf);
+    gl.vertexAttribPointer(lLoc.aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.uniform4f(lLoc.uColor, 0.145, 0.173, 0.231, 0.78);
+    gl.drawArrays(gl.LINE_LOOP, 0, 4);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, tickBuf);
+    gl.vertexAttribPointer(lLoc.aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.uniform4f(lLoc.uColor, 0.898, 0.576, 0.282, 0.55);
+    gl.drawArrays(gl.LINES, 0, 8);
+
+    // 2. Quartz & tungsten sand grains
+    gl.useProgram(particleProg);
+    gl.uniform2f(pLoc.uScale, scaleX, scaleY);
+    gl.uniform1f(pLoc.uPixelRatio, dpr);
+    gl.uniform1f(pLoc.uTime, elapsed);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+    gl.enableVertexAttribArray(pLoc.aPos);
+    gl.vertexAttribPointer(pLoc.aPos, 2, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, sizeBuf);
+    gl.enableVertexAttribArray(pLoc.aSize);
+    gl.vertexAttribPointer(pLoc.aSize, 1, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, energyBuf);
+    gl.enableVertexAttribArray(pLoc.aEnergy);
+    gl.vertexAttribPointer(pLoc.aEnergy, 1, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, seedBuf);
+    gl.enableVertexAttribArray(pLoc.aSeed);
+    gl.vertexAttribPointer(pLoc.aSeed, 1, gl.FLOAT, false, 0, 0);
+
+    gl.drawArrays(gl.POINTS, 0, particleCount);
+  };
+
+  drawScene();
+  container.appendChild(canvas);
+  container.dataset.webgl = 'active';
+
+  const resizeObserver = new ResizeObserver((entries) => {
+    const cr = entries[0]?.contentRect;
+    if (!cr || cr.width <= 0 || cr.height <= 0) return;
+    applySize(cr.width, cr.height);
+    drawScene();
+  });
   resizeObserver.observe(container);
 
   const intersectionObserver = new IntersectionObserver(
@@ -287,9 +433,8 @@ export function mountChladniPlate(
     if (rect.width === 0 || rect.height === 0) return;
     const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
     const ny = -(((clientY - rect.top) / rect.height) * 2 - 1);
-    const aspect = rect.width / rect.height;
-    const px = aspect >= 1 ? nx * CAMERA_PAD * aspect : nx * CAMERA_PAD;
-    const py = aspect >= 1 ? ny * CAMERA_PAD : (ny * CAMERA_PAD) / aspect;
+    const px = nx / scaleX;
+    const py = ny / scaleY;
 
     const dx = px - pointer.x;
     const dy = py - pointer.y;
@@ -297,6 +442,9 @@ export function mountChladniPlate(
     pointer.x = px;
     pointer.y = py;
     pointer.active = Math.abs(px) <= FRAME_EXTENT && Math.abs(py) <= FRAME_EXTENT;
+    if (pointer.active) {
+      wakePhysics(120);
+    }
   };
 
   const onPointerMove = (e: PointerEvent) => {
@@ -307,6 +455,7 @@ export function mountChladniPlate(
     if (pointer.active) {
       pointer.pressing = true;
       globalExcite = Math.max(globalExcite, 0.48);
+      wakePhysics(200);
     }
   };
   const onPointerUp = () => {
@@ -335,7 +484,14 @@ export function mountChladniPlate(
     const clampedDt = Math.max(0.001, Math.min(dt, 0.033));
     const scale = clampedDt * 60;
     elapsed += clampedDt;
-    material.uniforms.uTime.value = elapsed;
+
+    if (warmupStepsRemaining > 0) {
+      const batch = Math.min(warmupStepsRemaining, isCompact ? 3 : 4);
+      runSettlePasses(batch);
+      warmupStepsRemaining -= batch;
+      uploadDynamicBuffers();
+      return;
+    }
 
     currentM += (targetM - currentM) * 0.14 * scale;
     currentN += (targetN - currentN) * 0.14 * scale;
@@ -348,15 +504,14 @@ export function mountChladniPlate(
     const nPi = currentN * Math.PI;
 
     const baseDrive = 0.012 + globalExcite * 0.062;
-    const damping = Math.pow(0.80, scale);
+    const damping = Math.pow(0.8, scale);
     const pointerRadiusSq = pointer.pressing ? 0.14 : 0.068;
     const pointerForce = pointer.pressing ? 0.05 : 0.02 * (0.35 + pointer.speed);
 
     for (let i = 0; i < particleCount; i++) {
       const i2 = i * 2;
-      const i3 = i * 3;
-      let x = positions[i3];
-      let y = positions[i3 + 1];
+      let x = positions[i2];
+      let y = positions[i2 + 1];
       let vx = velocities[i2];
       let vy = velocities[i2 + 1];
 
@@ -369,16 +524,15 @@ export function mountChladniPlate(
       const z = cnu * cmv + cmu * cnv;
       const absZ = Math.abs(z);
 
-      const dzdx = (-currentN * halfPi * Math.sin(nPi * u) * cmv) - (currentM * halfPi * Math.sin(mPi * u) * cnv);
-      const dzdy = (-currentM * halfPi * cnu * Math.sin(mPi * v)) - (currentN * halfPi * cmu * Math.sin(nPi * v));
+      const dzdx = -currentN * halfPi * Math.sin(nPi * u) * cmv - currentM * halfPi * Math.sin(mPi * u) * cnv;
+      const dzdy = -currentM * halfPi * cnu * Math.sin(mPi * v) - currentN * halfPi * cmu * Math.sin(nPi * v);
       const gradMag = Math.sqrt(dzdx * dzdx + dzdy * dzdy);
 
       if (gradMag < 0.34) {
-        // Crossing & saddle escape impulse prevents fuzz-ball clumping
         vx += (rand() - 0.5) * 0.042 * scale;
         vy += (rand() - 0.5) * 0.042 * scale;
       } else {
-        const pull = (0.0155 + globalExcite * 0.012) * scale / (gradMag + 0.15);
+        const pull = ((0.0155 + globalExcite * 0.012) * scale) / (gradMag + 0.15);
         vx -= z * dzdx * pull;
         vy -= z * dzdy * pull;
       }
@@ -423,8 +577,8 @@ export function mountChladniPlate(
         vy = -Math.abs(vy) * 0.35;
       }
 
-      positions[i3] = x;
-      positions[i3 + 1] = y;
+      positions[i2] = x;
+      positions[i2 + 1] = y;
       velocities[i2] = vx;
       velocities[i2 + 1] = vy;
 
@@ -433,8 +587,7 @@ export function mountChladniPlate(
       energies[i] += (targetEnergy - energies[i]) * 0.25;
     }
 
-    positionAttr.needsUpdate = true;
-    energyAttr.needsUpdate = true;
+    uploadDynamicBuffers();
   };
 
   const renderFrame = (now: number) => {
@@ -449,12 +602,26 @@ export function mountChladniPlate(
     const dt = (now - lastTime) / 1000;
     lastTime = now;
 
-    stepPhysics(dt);
-    renderer.render(scene, camera);
+    const modeSettled =
+      Math.abs(currentM - targetM) < 0.004 &&
+      Math.abs(currentN - targetN) < 0.004 &&
+      globalExcite < 0.008;
+
+    const needsPhysics =
+      warmupStepsRemaining > 0 || !modeSettled || pointer.active || pointer.pressing || activeFramesLeft > 0;
+
+    if (needsPhysics) {
+      if (activeFramesLeft > 0) activeFramesLeft--;
+      stepPhysics(dt);
+      drawScene();
+    } else if (now - lastIdleDraw >= 45) {
+      // Settled idle state: GPU-only tungsten shimmer at ~22fps with near-zero CPU cost
+      elapsed += Math.min(dt, 0.1);
+      lastIdleDraw = now;
+      drawScene();
+    }
   };
 
-  renderer.render(scene, camera);
-  container.dataset.webgl = 'active';
   rafId = requestAnimationFrame(renderFrame);
 
   return {
@@ -464,6 +631,7 @@ export function mountChladniPlate(
       const changed = next.m !== targetM || next.n !== targetN;
       targetM = next.m;
       targetN = next.n;
+      warmupStepsRemaining = 0;
       if (paused) {
         paused = false;
         lastTime = performance.now();
@@ -471,15 +639,15 @@ export function mountChladniPlate(
       if (exciteBurst && changed) {
         globalExcite = 0.96;
       }
+      wakePhysics(240);
     },
     bowPulse() {
+      warmupStepsRemaining = 0;
       globalExcite = 1.0;
-      // Inject a direct acoustic shock into settled grains so nodal lines physically scatter and re-crystallize
       for (let i = 0; i < particleCount; i++) {
         const i2 = i * 2;
-        const i3 = i * 3;
-        const x = positions[i3];
-        const y = positions[i3 + 1];
+        const x = positions[i2];
+        const y = positions[i2 + 1];
         const angle = rand() * Math.PI * 2;
         const burst = 0.018 + rand() * 0.044;
         const radial = 0.012 * (0.4 + rand() * 0.6);
@@ -488,16 +656,18 @@ export function mountChladniPlate(
         velocities[i2 + 1] += Math.sin(angle) * burst + (y / dist) * radial;
         energies[i] = Math.min(1, 0.72 + rand() * 0.28);
       }
-      energyAttr.needsUpdate = true;
+      uploadDynamicBuffers();
       if (paused) {
         paused = false;
         lastTime = performance.now();
       }
+      wakePhysics(260);
     },
     setPaused(nextPaused: boolean) {
       paused = nextPaused;
       if (!paused) {
         lastTime = performance.now();
+        wakePhysics(90);
       }
     },
     isPaused() {
@@ -513,14 +683,15 @@ export function mountChladniPlate(
       window.removeEventListener('pointerup', onPointerUp);
       container.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onVisibilityChange);
-      frameGeo.dispose();
-      frameMat.dispose();
-      tickGeo.dispose();
-      tickMat.dispose();
-      geometry.dispose();
-      material.dispose();
-      renderer.dispose();
-      renderer.domElement.remove();
+      gl.deleteBuffer(frameBuf);
+      gl.deleteBuffer(tickBuf);
+      gl.deleteBuffer(posBuf);
+      gl.deleteBuffer(sizeBuf);
+      gl.deleteBuffer(energyBuf);
+      gl.deleteBuffer(seedBuf);
+      gl.deleteProgram(particleProg);
+      gl.deleteProgram(lineProg);
+      canvas.remove();
       delete container.dataset.webgl;
     },
   };

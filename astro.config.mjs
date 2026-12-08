@@ -5,5 +5,11 @@ export default defineConfig({
   output: 'static',
   build: {
     assets: '_astro',
+    inlineStylesheets: 'always',
+  },
+  vite: {
+    build: {
+      assetsInlineLimit: 0,
+    },
   },
 });

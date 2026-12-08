@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro (static output to `./dist`) + vanilla Three.js, loaded only for the interactive scene. Deployed to Cloudflare Workers Static Assets via `wrangler.jsonc` (`assets.directory: ./dist`) from the GitHub repo `Crynspier/crynspier.github.io`. No backend.
+Astro (static output to `./dist`, inlined stylesheets) + zero-dependency WebGL particle shaders for the interactive Chladni plate. Deployed to Cloudflare Pages (`crynspier.pages.dev`) and GitHub Pages (`crynspier.github.io`) from `Crynspier/crynspier.github.io`. No backend.
 
 ## Users
 

@@ -2,8 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="404 — Leon Zjakić (Crynspier)" description="Page not found on Leon Zjakić's portfolio.">
-  <main class="not-found">
+<BaseLayout
+  title="404 — Leon Zjakić (Crynspier)"
+  description="Page not found on Leon Zjakić's portfolio."
+  noindex={true}
+  skipHref="#not-found-main"
+  skipLabel="Skip to content"
+>
+  <main class="not-found" id="not-found-main">
     <div class="not-found-box">
       <h1>No resonant mode here</h1>
       <p class="prose">

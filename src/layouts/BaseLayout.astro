@@ -17,6 +17,9 @@ const {
   skipHref = '#systems',
   skipLabel = 'Skip to selected systems',
 } = Astro.props;
+
+const canonicalUrl =
+  !noindex && Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 
 <!doctype html>
@@ -27,6 +30,7 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <meta name="theme-color" content="#07080b" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
@@ -39,6 +43,20 @@ const {
     <link
       rel="preload"
       href="/fonts/atkinson-hyperlegible-400-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/atkinson-hyperlegible-700-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/fragment-mono-400-latin.woff2"
       as="font"
       type="font/woff2"
       crossorigin
