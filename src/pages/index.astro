@@ -35,9 +35,9 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
         <div class="plate-identity">
           <h1 class="site-title">Leon <br />Zjakić</h1>
           <p class="site-lead">
-            Informatics undergraduate at FOI. Conceiving, specifying, and directing work in
+            Informatics undergraduate at FOI. Designing and directing open-source work in
             <strong>trustworthy AI</strong>, <strong>security</strong>, and
-            <strong>software systems</strong>—built transparently with AI assistance.
+            <strong>software systems</strong>, built transparently with AI assistance.
           </p>
         </div>
 
@@ -56,6 +56,17 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
               <path d="M5 3.5 12.5 8 5 12.5V3.5Z" />
             </svg>
             <span id="pause-plate-label">Pause sand</span>
+          </button>
+          <button type="button" class="plate-btn" id="tone-plate-btn" aria-pressed="false">
+            <svg class="icon icon-tone-off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 6.2h2.6L8.5 3.5v9l-3.4-2.7H2.5V6.2Z" />
+              <path d="M11 6l3 4M14 6l-3 4" />
+            </svg>
+            <svg class="icon icon-tone-on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 6.2h2.6L8.5 3.5v9l-3.4-2.7H2.5V6.2Z" />
+              <path d="M11 5.6a3.4 3.4 0 0 1 0 4.8M12.9 3.8a6 6 0 0 1 0 8.4" />
+            </svg>
+            <span id="tone-plate-label">Tone off</span>
           </button>
         </div>
 
@@ -320,6 +331,7 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
 <script>
   import { mountChladniPlate, type ChladniController } from '../scripts/chladni-plate';
   import { generateChladniSvgPath } from '../scripts/chladni-math';
+  import { createPlateAudio } from '../scripts/chladni-audio';
 
   interface ClientMode {
     id: string;
@@ -336,6 +348,8 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
   const bowBtn = document.getElementById('bow-plate-btn');
   const pauseBtn = document.getElementById('pause-plate-btn');
   const pauseLabel = document.getElementById('pause-plate-label');
+  const toneBtn = document.getElementById('tone-plate-btn');
+  const toneLabel = document.getElementById('tone-plate-label');
   const modeRows = Array.from(document.querySelectorAll<HTMLElement>('[data-mode-row]'));
   const modeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-mode-index]'));
   const tuneButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tune-index]'));
@@ -345,9 +359,15 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
     if (pauseLabel) pauseLabel.textContent = isPaused ? 'Resume sand' : 'Pause sand';
   };
 
+  const syncToneUi = (isEnabled: boolean) => {
+    toneBtn?.setAttribute('aria-pressed', String(isEnabled));
+    if (toneLabel) toneLabel.textContent = isEnabled ? 'Tone on' : 'Tone off';
+  };
+
   if (arena) {
     const raw = arena.dataset.modes ?? '[]';
     const modes: ClientMode[] = JSON.parse(raw);
+    const plateAudio = createPlateAudio();
     const fallbackPathCache = new Map<number, string>();
     if (fallbackPath) {
       const initialD = fallbackPath.getAttribute('d');
@@ -387,6 +407,10 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
       } else if (fallbackPath) {
         fallbackPath.setAttribute('d', getFallbackPath(index));
       }
+
+      if (excite) {
+        plateAudio.playMode(mode.m, mode.n);
+      }
     };
 
     // Defer WebGL initialization past first paint to keep FCP/LCP immediate and TBT near zero
@@ -400,6 +424,7 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
       if (!controller && pauseBtn && bowBtn) {
         pauseBtn.hidden = true;
         bowBtn.hidden = true;
+        if (toneBtn) toneBtn.hidden = true;
       }
     });
 
@@ -423,6 +448,8 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
           selectMode(index, true);
         } else {
           controller?.bowPulse();
+          const current = modes[activeIndex];
+          if (current) plateAudio.playExcite(current.m, current.n);
         }
       });
     });
@@ -439,6 +466,8 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
     bowBtn?.addEventListener('click', () => {
       controller?.bowPulse();
       syncPauseUi(false);
+      const current = modes[activeIndex];
+      if (current) plateAudio.playExcite(current.m, current.n);
     });
 
     pauseBtn?.addEventListener('click', () => {
@@ -448,7 +477,17 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
       syncPauseUi(next);
     });
 
+    toneBtn?.addEventListener('click', () => {
+      const enabled = plateAudio.setEnabled(!plateAudio.isEnabled());
+      syncToneUi(enabled);
+      if (enabled) {
+        const current = modes[activeIndex];
+        if (current) plateAudio.playMode(current.m, current.n);
+      }
+    });
+
     window.addEventListener('pagehide', () => {
+      plateAudio.dispose();
       controller?.dispose();
     });
   }

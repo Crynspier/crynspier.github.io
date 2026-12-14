@@ -218,7 +218,9 @@ button {
 }
 
 .plate-btn[aria-pressed="false"] .icon-play,
-.plate-btn[aria-pressed="true"] .icon-pause {
+.plate-btn[aria-pressed="true"] .icon-pause,
+.plate-btn[aria-pressed="false"] .icon-tone-on,
+.plate-btn[aria-pressed="true"] .icon-tone-off {
   display: none;
 }
 
