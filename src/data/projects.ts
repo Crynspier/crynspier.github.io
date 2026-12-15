@@ -331,14 +331,15 @@ export const PROFILE_DATA = {
     },
     {
       program: 'Computer Technician (Tehničar za računalstvo)',
-      institution: 'Four-year vocational secondary qualification',
+      institution: 'Four-year vocational secondary qualification (EQF Level 4)',
       period: 'Completed 2025',
-      note: 'Foundational systems, networking, and computer technology qualification.',
+      note: 'Computer networks (OSI/TCP-IP, subnetting, routing & switching, VLANs, DNS/DHCP, firewalls), OS administration, relational databases, systems security, and digital logic.',
     },
   ],
   researchInterests: [
-    'Trustworthy AI & LLM tool-use reliability',
+    'Trustworthy & Explainable AI (XAI), LLM tool-use reliability',
     'AI systems safety & deterministic execution boundaries',
+    'Foundational machine learning & statistical evaluation',
     'Applied cryptography & software security',
     'Programming languages & software systems',
   ],
