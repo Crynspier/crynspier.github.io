@@ -102,13 +102,13 @@
   --radius-control: 999px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 72px;
-  --space-9: 96px;
+  --gap-xs: 4px;
+  --gap-sm: 8px;
+  --gap-md: 12px;
+  --gap-lg: 16px;
+  --gap-xl: 24px;
+  --section-sm: 32px;
+  --section-md: 48px;
+  --section-lg: 72px;
+  --section-xl: 96px;
 }

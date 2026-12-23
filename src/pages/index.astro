@@ -32,14 +32,14 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
   <main id="top">
     <section class="plate-stage" aria-label="Interactive Chladni Acoustic Plate and Project Index">
       <div class="plate-shell">
-        <div class="plate-identity">
+        <header class="plate-identity">
           <h1 class="site-title">Leon <br />Zjakić</h1>
           <p class="site-lead">
             Informatics undergraduate at FOI. Designing and directing open-source work in
             <strong>trustworthy AI</strong>, <strong>security</strong>, and
             <strong>software systems</strong>, built transparently with AI assistance.
           </p>
-        </div>
+        </header>
 
         <div class="plate-controls">
           <button type="button" class="plate-btn" id="bow-plate-btn">
@@ -117,7 +117,7 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
           </div>
         </div>
 
-        <div class="mode-rail" id="mode-rail" data-scrollable="false" data-fade-top="false" data-fade-bottom="false">
+        <aside class="mode-rail" id="mode-rail" data-scrollable="false" data-fade-top="false" data-fade-bottom="false" aria-label="Project mode selector">
           <nav class="mode-scale" id="mode-scale" aria-label="Resonant project modes">
             {FLAGSHIP_PROJECTS.map((project, index) => (
               <div class="mode-row" data-mode-row={index} data-active={index === 0 ? 'true' : 'false'}>
@@ -158,10 +158,10 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
             tabindex="0"
           >
             <div class="mode-slider-track" id="mode-slider-track" aria-hidden="true">
-              <div class="mode-slider-thumb" id="mode-slider-thumb"></div>
+              <span class="mode-slider-thumb" id="mode-slider-thumb">&nbsp;</span>
             </div>
           </div>
-        </div>
+        </aside>
 
         <div class="plate-scroll-cue">
           <a class="scroll-link" href="#systems">
@@ -176,19 +176,19 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
 
     <div class="dossier">
       <section class="section-block" id="systems" aria-labelledby="systems-heading">
-        <div class="section-head">
+        <header class="section-head">
           <h2 id="systems-heading">Selected Systems</h2>
           <p class="section-note">
             Every entry links to public code, a verified package registry, or a live browser application.
           </p>
-        </div>
+        </header>
 
         <div class="systems-ledger">
           {FLAGSHIP_PROJECTS.map((project, index) => {
             const glyph = glyphById.get(project.id)!;
             return (
               <article class="system-row" id={project.id}>
-                <div class="system-glyph-col">
+                <figure class="system-glyph-col">
                   <button
                     type="button"
                     class="glyph-box"
@@ -199,8 +199,8 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
                       <path d={glyph.smallPath} />
                     </svg>
                   </button>
-                  <span class="glyph-mode">mode {project.modeLabel}</span>
-                </div>
+                  <figcaption class="glyph-mode">mode {project.modeLabel}</figcaption>
+                </figure>
 
                 <div class="system-title-col">
                   <h3>{project.name}</h3>
@@ -265,12 +265,12 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
       </section>
 
       <section class="section-block" id="background" aria-labelledby="background-heading">
-        <div class="section-head">
+        <header class="section-head">
           <h2 id="background-heading">How I Work &amp; Background</h2>
           <p class="section-note">
             An honest account of my method, study path, research focus, and current technical fluency.
           </p>
-        </div>
+        </header>
 
         <div class="split-ledger">
           <div class="ledger-panel">
@@ -292,7 +292,7 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
                 <div class="edu-item">
                   <p class="edu-program">{edu.program}</p>
                   <p class="edu-inst">{edu.institution}</p>
-                  <p class="edu-period">{edu.period}</p>
+                  <p class="edu-period"><time>{edu.period}</time></p>
                   <p class="edu-note">{edu.note}</p>
                 </div>
               ))}

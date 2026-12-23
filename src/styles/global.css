@@ -70,7 +70,8 @@ h3,
 p,
 ul,
 dl,
-dd {
+dd,
+figure {
   margin: 0;
 }
 
@@ -135,7 +136,7 @@ button {
   display: grid;
   grid-template-columns: minmax(248px, 300px) minmax(0, 1fr) minmax(276px, 336px);
   grid-template-rows: auto 1fr auto auto;
-  gap: var(--space-4) var(--space-5);
+  gap: var(--gap-lg) var(--gap-xl);
   padding: clamp(22px, 3vw, 44px);
   overflow: hidden;
   isolation: isolate;
@@ -158,7 +159,7 @@ button {
 }
 
 .site-lead {
-  margin-top: var(--space-5);
+  margin-top: var(--gap-xl);
   max-width: 30ch;
   font-size: 1.02rem;
   line-height: 1.55;
@@ -178,7 +179,7 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--gap-sm);
 }
 
 .plate-contact-block {
@@ -188,7 +189,7 @@ button {
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--gap-md);
 }
 
 .plate-btn {
@@ -259,7 +260,7 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-3);
+  gap: var(--gap-md);
   min-width: 0;
 }
 
@@ -440,6 +441,9 @@ button {
   position: absolute;
   top: 0;
   left: 50%;
+  display: block;
+  font-size: 0;
+  line-height: 0;
   width: 4px;
   min-height: 36px;
   border-radius: 999px;
@@ -498,7 +502,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: var(--space-3);
+  gap: var(--gap-md);
 }
 
 .mode-code {
@@ -587,12 +591,12 @@ button {
 .dossier {
   width: min(1240px, 100% - clamp(24px, 6vw, 96px));
   margin: 0 auto;
-  padding-top: var(--space-9);
-  padding-bottom: var(--space-8);
+  padding-top: var(--section-xl);
+  padding-bottom: var(--section-lg);
 }
 
 .section-block + .section-block {
-  margin-top: var(--space-9);
+  margin-top: var(--section-xl);
 }
 
 .section-head {
@@ -600,8 +604,8 @@ button {
   justify-content: space-between;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: var(--space-4);
-  padding-bottom: var(--space-5);
+  gap: var(--gap-lg);
+  padding-bottom: var(--gap-xl);
   border-bottom: 1px solid var(--rule-strong);
 }
 
@@ -629,8 +633,8 @@ button {
 .system-row {
   display: grid;
   grid-template-columns: 96px minmax(200px, 260px) minmax(0, 1fr);
-  gap: var(--space-5) var(--space-6);
-  padding: var(--space-7) 0;
+  gap: var(--gap-xl) var(--section-sm);
+  padding: var(--section-md) 0;
   border-bottom: 1px solid var(--rule);
   align-items: start;
   scroll-margin-top: 28px;
@@ -645,7 +649,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-2);
+  gap: var(--gap-sm);
 }
 
 .glyph-box {
@@ -695,7 +699,7 @@ button {
 }
 
 .system-stack {
-  margin-top: var(--space-2);
+  margin-top: var(--gap-sm);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--accent);
@@ -709,7 +713,7 @@ button {
 }
 
 .tune-inline {
-  margin-top: var(--space-4);
+  margin-top: var(--gap-lg);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -730,7 +734,7 @@ button {
 .system-body-col {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--gap-lg);
   max-width: 68ch;
 }
 
@@ -775,8 +779,8 @@ button {
 .system-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-2);
+  gap: var(--gap-md);
+  margin-top: var(--gap-sm);
 }
 
 .ext-link {
@@ -813,20 +817,20 @@ button {
 
 /* Grouped Modern npm Primitives Series (tight ledger inside digestory section) */
 .npm-series {
-  margin-top: var(--space-3);
+  margin-top: var(--gap-md);
   border-top: 1px solid var(--rule);
-  padding-top: var(--space-4);
+  padding-top: var(--gap-lg);
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--gap-md);
 }
 
 .npm-row {
   display: grid;
   grid-template-columns: minmax(225px, 255px) minmax(0, 1fr) auto;
-  gap: var(--space-3) var(--space-4);
+  gap: var(--gap-md) var(--gap-lg);
   align-items: baseline;
-  padding-bottom: var(--space-3);
+  padding-bottom: var(--gap-md);
   border-bottom: 1px solid rgba(33, 39, 53, 0.7);
 }
 
@@ -867,10 +871,10 @@ button {
    ========================================================================== */
 
 .split-ledger {
-  margin-top: var(--space-6);
+  margin-top: var(--section-sm);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: var(--space-7);
+  gap: var(--section-md);
   align-items: start;
 }
 
@@ -885,8 +889,8 @@ button {
   font-size: 1.35rem;
   letter-spacing: -0.015em;
   color: var(--ink);
-  margin-top: var(--space-7);
-  margin-bottom: var(--space-3);
+  margin-top: var(--section-md);
+  margin-bottom: var(--gap-md);
 }
 
 .ledger-panel h3:first-child {
@@ -918,11 +922,11 @@ button {
 .edu-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--gap-xl);
 }
 
 .edu-item {
-  padding-bottom: var(--space-5);
+  padding-bottom: var(--gap-xl);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -958,7 +962,7 @@ button {
   display: grid;
   grid-template-columns: 150px minmax(0, 1fr);
   gap: 14px 20px;
-  padding-top: var(--space-2);
+  padding-top: var(--gap-sm);
 }
 
 .skill-dl dt {
@@ -980,14 +984,14 @@ button {
 
 .site-footer {
   width: min(1240px, 100% - clamp(24px, 6vw, 96px));
-  margin: var(--space-7) auto 0;
-  padding: var(--space-6) 0 var(--space-7);
+  margin: var(--section-md) auto 0;
+  padding: var(--section-sm) 0 var(--section-md);
   border-top: 1px solid var(--rule-strong);
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--space-4);
+  gap: var(--gap-lg);
 }
 
 .footer-left {
@@ -1012,7 +1016,7 @@ button {
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-5);
+  gap: var(--gap-xl);
   font-family: var(--font-mono);
   font-size: 0.86rem;
 }
@@ -1025,18 +1029,18 @@ button {
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: var(--space-6);
+  padding: var(--section-sm);
 }
 
 .not-found-box {
   width: min(560px, 100%);
-  padding: var(--space-7);
+  padding: var(--section-md);
   background: var(--plate);
   border: 1px solid var(--rule);
   border-radius: var(--radius-plate);
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--gap-lg);
 }
 
 .not-found-box h1 {
@@ -1069,21 +1073,21 @@ button {
   padding: clamp(24px, 4vw, 48px);
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) auto;
-  gap: var(--space-6) var(--space-7);
+  gap: var(--section-sm) var(--section-md);
   align-items: center;
 }
 
 .donate-body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--gap-xl);
   min-width: 0;
 }
 
 .donate-header {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--gap-lg);
 }
 
 .donate-emblem {
@@ -1137,7 +1141,7 @@ button {
 .donate-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--gap-md);
 }
 
 .donate-cta {
@@ -1180,8 +1184,8 @@ button {
 .donate-meta {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
-  padding-top: var(--space-4);
+  gap: var(--gap-lg);
+  padding-top: var(--gap-lg);
   border-top: 1px solid var(--rule);
 }
 
@@ -1203,16 +1207,16 @@ button {
 .donate-foot {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-5);
-  padding-top: var(--space-2);
+  gap: var(--gap-xl);
+  padding-top: var(--gap-sm);
 }
 
 .donate-qr-panel {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-4);
+  gap: var(--gap-md);
+  padding: var(--gap-lg);
   background: var(--plate);
   border: 1px solid var(--rule);
   border-radius: 14px;
@@ -1373,8 +1377,8 @@ button {
 
   .system-row {
     grid-template-columns: 1fr;
-    gap: var(--space-4);
-    padding: var(--space-6) 0;
+    gap: var(--gap-lg);
+    padding: var(--section-sm) 0;
   }
 
   .system-glyph-col {
@@ -1394,7 +1398,7 @@ button {
 
   .split-ledger {
     grid-template-columns: 1fr;
-    gap: var(--space-6);
+    gap: var(--section-sm);
   }
 
   .skill-dl {
@@ -1408,12 +1412,12 @@ button {
 
   .donate-shell {
     grid-template-columns: 1fr;
-    gap: var(--space-5);
+    gap: var(--gap-xl);
   }
 
   .donate-meta {
     grid-template-columns: 1fr;
-    gap: var(--space-3);
+    gap: var(--gap-md);
   }
 
   .donate-qr-panel {
@@ -1427,10 +1431,12 @@ button {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  html,
+  body,
+  body *,
+  body *::before,
+  body *::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
   }
 }
