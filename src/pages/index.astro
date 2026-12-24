@@ -41,7 +41,7 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
           </p>
         </header>
 
-        <div class="plate-controls">
+        <div class="plate-controls" data-nosnippet>
           <button type="button" class="plate-btn" id="bow-plate-btn">
             <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
               <path d="M2 8h2l1.8-4.2L8 12l2.2-6L12 8h2" />
@@ -70,7 +70,7 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
           </button>
         </div>
 
-        <div class="plate-contact-block">
+        <div class="plate-contact-block" data-nosnippet>
           <p class="plate-hint">Select a mode or drag across the plate</p>
 
           <nav class="plate-contact" aria-label="Direct contact">
@@ -111,13 +111,13 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
             </svg>
           </div>
 
-          <div class="plate-readout" aria-live="polite">
+          <div class="plate-readout" aria-live="polite" data-nosnippet>
             <span>mode <strong id="readout-mode">{initialProject.modeLabel}</strong></span>
             <span id="readout-name">{initialProject.name}</span>
           </div>
         </div>
 
-        <aside class="mode-rail" id="mode-rail" data-scrollable="false" data-fade-top="false" data-fade-bottom="false" aria-label="Project mode selector">
+        <aside class="mode-rail" id="mode-rail" data-scrollable="false" data-fade-top="false" data-fade-bottom="false" aria-label="Project mode selector" data-nosnippet>
           <nav class="mode-scale" id="mode-scale" aria-label="Resonant project modes">
             {FLAGSHIP_PROJECTS.map((project, index) => (
               <div class="mode-row" data-mode-row={index} data-active={index === 0 ? 'true' : 'false'}>
@@ -163,7 +163,7 @@ const clientModes = FLAGSHIP_PROJECTS.map((p) => ({
           </div>
         </aside>
 
-        <div class="plate-scroll-cue">
+        <div class="plate-scroll-cue" data-nosnippet>
           <a class="scroll-link" href="#systems">
             <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M8 3v10M4.5 9.5 8 13l3.5-3.5" />

@@ -12,15 +12,66 @@ interface Props {
 
 const {
   title = 'Leon Zjakić (Crynspier) | AI, Security & Systems',
-  description = 'Portfolio of Leon Zjakić (Crynspier): LLM verification, Rust cryptography, cross-OS diagnostics, WebGL/Wasm engines, and transit PWAs.',
+  description = 'Portfolio of Leon Zjakić (Crynspier): open-source projects in trustworthy AI, Rust cryptography, cross-OS diagnostics, WebGL/Wasm, and PWAs.',
   noindex = false,
   skipHref = '#systems',
   skipLabel = 'Skip to selected systems',
 } = Astro.props;
 
+const siteOrigin = Astro.site ? new URL('/', Astro.site).href : 'https://crynspier.github.io/';
 const canonicalUrl =
   !noindex && Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const ogImageUrl = Astro.site ? new URL('/og-card.png', Astro.site).href : '/og-card.png';
+const ogImageUrl = Astro.site ? new URL('/og-image.png', Astro.site).href : '/og-image.png';
+const ogImageAlt = 'Leon Zjakić (Crynspier) portfolio featuring an interactive obsidian Chladni plate';
+
+const structuredData = !noindex
+  ? {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          '@id': `${siteOrigin}#website`,
+          name: 'Leon Zjakić',
+          alternateName: ['Crynspier', 'Leon Zjakic', 'Leon Zjakić Portfolio', 'crynspier.github.io'],
+          url: siteOrigin,
+          inLanguage: 'en',
+        },
+        {
+          '@type': 'Person',
+          '@id': `${siteOrigin}#person`,
+          name: 'Leon Zjakić',
+          alternateName: ['Crynspier', 'Leon Zjakic'],
+          url: siteOrigin,
+          image: ogImageUrl,
+          description,
+          sameAs: [
+            'https://github.com/Crynspier',
+            'https://www.linkedin.com/in/leonzjakic',
+          ],
+          affiliation: {
+            '@type': 'CollegeOrUniversity',
+            name: 'University of Zagreb, Faculty of Organization and Informatics (FOI)',
+          },
+        },
+        {
+          '@type': 'ProfilePage',
+          '@id': `${canonicalUrl ?? siteOrigin}#profilepage`,
+          url: canonicalUrl ?? siteOrigin,
+          name: title,
+          description,
+          inLanguage: 'en',
+          isPartOf: { '@id': `${siteOrigin}#website` },
+          mainEntity: { '@id': `${siteOrigin}#person` },
+          primaryImageOfPage: {
+            '@type': 'ImageObject',
+            url: ogImageUrl,
+            width: 1200,
+            height: 630,
+          },
+        },
+      ],
+    }
+  : null;
 ---
 
 <!doctype html>
@@ -30,10 +81,18 @@ const ogImageUrl = Astro.site ? new URL('/og-card.png', Astro.site).href : '/og-
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+    />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <meta name="theme-color" content="#07080b" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link
       rel="preload"
       href="/fonts/bricolage-grotesque-latin.woff2"
@@ -63,15 +122,23 @@ const ogImageUrl = Astro.site ? new URL('/og-card.png', Astro.site).href : '/og-
       crossorigin
     />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Leon Zjakić (Crynspier)" />
+    <meta property="og:locale" content="en_US" />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    {structuredData && (
+      <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    )}
   </head>
   <body>
     <a class="skip-link" href={skipHref}>{skipLabel}</a>

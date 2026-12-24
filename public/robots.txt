@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /donate
 Disallow: /donate/
+
+Sitemap: https://crynspier.github.io/sitemap.xml
